@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Descomplica Direito</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .header-juridico { background: #1a1a1a; position: relative; z-index: 100; }
+        .conteudo-pagina { padding-top: 120px; }
+        .login-card { background: #fff; padding: 40px; }
+        .feedback { color: #A51C30; margin-top: 16px; }
+    </style>
+</head>
+<body class="page-login">
+    <header class="header-juridico auth-header" style="color: white;">
+        <div class="esquerda-header">
+            <span class="nome-marca">Descomplica Direito</span>
+            <span class="submarca">Portal jurídico institucional</span>
+        </div>
+        <div class="direita-header" style="gap: 20px;">
+            <div class="login-container" onclick="window.location.href='cadastro.html'" title="Entrar ou Cadastrar">
+                <span class="material-icons">login</span>
+            </div>
+            <a href="index.html" class="btn-acao">Início</a>
+            <a href="advogados.html" class="btn-acao">Advogados</a>
+        </div>
+    </header>
+
+    <main class="pagina-secundaria auth-page">
+        <div class="conteudo-pagina">
+            <section class="auth-shell auth-shell-compact">
+                <aside class="auth-hero-card">
+                    <p class="eyebrow">Acesso institucional</p>
+                    <h1>Faça login com a mesma segurança usada em grandes universidades.</h1>
+                    <p class="lead">Acesso rápido para advogados, estudantes e cidadãos que precisam de orientação jurídica confiável.</p>
+                    <ul class="auth-points">
+                        <li><i class="fas fa-lock"></i> Segurança e simplicidade no acesso.</li>
+                        <li><i class="fas fa-file-alt"></i> Documentos e geração de PDF em minutos.</li>
+                        <li><i class="fas fa-user-check"></i> Perfil personalizado para cada usuário.</li>
+                    </ul>
+                </aside>
+                <div class="login-card auth-form-card">
+                    <p class="eyebrow eyebrow-dark">Login</p>
+                    <h2>Bem-vindo de volta</h2>
+                    <p>Entre com seu e-mail e senha para continuar.</p>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">E-mail</label>
+                            <input type="email" id="login-email" placeholder="usuario@direito.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-senha">Senha</label>
+                            <input type="password" id="login-senha" placeholder="Senha" required>
+                        </div>
+                        <button type="submit" class="btn-gerar">Entrar</button>
+                        <p id="login-feedback" class="feedback"></p>
+                    </form>
+                    <p class="demo-note">Use a conta de demonstração: <strong>usuario@direito.com</strong> / <strong>senha123</strong></p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="db.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Redireciona se já está logado
+        authManager.redirectIfAuthenticated();
+
+        const form = document.getElementById('login-form');
+        const feedback = document.getElementById('login-feedback');
+
+        if (form) {
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const email = document.getElementById('login-email').value.trim();
+                const senha = document.getElementById('login-senha').value.trim();
+
+                if (!email || !senha) {
+                    feedback.textContent = '❌ Por favor, preencha todos os campos.';
+                    feedback.style.color = '#d32f2f';
+                    return;
+                }
+
+                const result = authManager.login(email, senha);
+
+                if (result.success) {
+                    feedback.textContent = '✓ Login realizado com sucesso! Redirecionando...';
+                    feedback.style.color = '#388e3c';
+                    setTimeout(() => {
+                        const redirect = sessionStorage.getItem('redirectAfterLogin') || 'advogados.html';
+                        sessionStorage.removeItem('redirectAfterLogin');
+                        window.location.href = redirect;
+                    }, 800);
+                } else {
+                    feedback.textContent = '❌ ' + result.message;
+                    feedback.style.color = '#d32f2f';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

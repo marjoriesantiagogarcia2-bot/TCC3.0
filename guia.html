@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Direitos - Descomplica Direito</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        .pagina-guia {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .conteudo-guia {
+            flex: 1;
+            padding: 80px 40px 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .abas-vida {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .aba-vida {
+            padding: 25px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .aba-vida i {
+            font-size: 2.5rem;
+            color: #666;
+            display: block;
+            margin-bottom: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .aba-vida h3 {
+            color: #1a1a1a;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .aba-vida.ativa {
+            background: linear-gradient(135deg, #A51C30, #530707);
+            color: white;
+            border-color: #A51C30;
+        }
+
+        .aba-vida.ativa i {
+            color: white;
+            transform: scale(1.2);
+        }
+
+        .aba-vida.ativa h3 {
+            color: white;
+        }
+
+        .aba-vida:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(165, 28, 48, 0.15);
+        }
+
+        .conteudo-fase {
+            display: none;
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            animation: slideInUp 0.4s ease;
+        }
+
+        .conteudo-fase.ativo {
+            display: block;
+        }
+
+        .conteudo-fase h2 {
+            color: #A51C30;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .conteudo-fase .subtitulo {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .direitos-lista {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .direito-card {
+            padding: 25px;
+            background: #f9f9f9;
+            border-left: 4px solid #A51C30;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .direito-card:hover {
+            background: #f0f0f0;
+            transform: translateX(5px);
+        }
+
+        .direito-card h4 {
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .direito-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .stats-fase {
+            background: linear-gradient(135deg, #A51C30, #530707);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .stats-fase h3 {
+            margin: 0 0 15px 0;
+            font-size: 1.3rem;
+        }
+
+        .stats-fase p {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .conteudo-guia {
+                padding: 60px 20px 40px;
+            }
+
+            .conteudo-fase {
+                padding: 30px;
+            }
+
+            .abas-vida {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                gap: 15px;
+            }
+
+            .direitos-lista {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="page-guia">
+    <header class="header-juridico" style="background-color: #1a1a1a; position: relative; z-index: 100;">
+        <div class="esquerda-header">
+            <img src="img/logo.png.png" class="logo-topo" alt="Logo">
+            <span class="nome-marca">Descomplica Direito</span>
+        </div>
+        <div class="direita-header" style="gap: 20px;">
+            <div class="login-container" onclick="window.location.href='cadastro.html'" title="Entrar ou Cadastrar">
+                <span class="material-icons">login</span>
+            </div>
+            <a href="index.html" class="btn-voltar" aria-label="Voltar ao início">← Voltar ao início</a>
+        </div>
+    </header>
+
+    <main class="pagina-guia">
+        <div class="conteudo-guia">
+            <h1 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #1a1a1a; margin-bottom: 10px;">Guia de Direitos por Fase de Vida</h1>
+            <p style="color: #666; font-size: 1.1rem; margin-bottom: 40px;">Conheça seus direitos em cada etapa da sua vida. Clique em uma fase abaixo para descobrir quais são suas proteções legais.</p>
+
+            <!-- ABAS DE FASES -->
+            <div class="abas-vida">
+                <div class="aba-vida ativa" onclick="mostrarFase('crianca')">
+                    <i class="fas fa-baby"></i>
+                    <h3>Criança</h3>
+                </div>
+                <div class="aba-vida" onclick="mostrarFase('adolescente')">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Adolescente</h3>
+                </div>
+                <div class="aba-vida" onclick="mostrarFase('adulto')">
+                    <i class="fas fa-user"></i>
+                    <h3>Adulto</h3>
+                </div>
+                <div class="aba-vida" onclick="mostrarFase('idoso')">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Idoso</h3>
+                </div>
+                <div class="aba-vida" onclick="mostrarFase('deficiencia')">
+                    <i class="fas fa-accessibility"></i>
+                    <h3>PCD</h3>
+                </div>
+            </div>
+
+            <!-- CONTEÚDO DAS FASES -->
+
+            <!-- CRIANÇA -->
+            <div id="crianca" class="conteudo-fase ativo">
+                <h2><i class="fas fa-heart" style="color: #A51C30; margin-right: 10px;"></i>Direitos da Criança (0-12 anos)</h2>
+                <p class="subtitulo">Protegida por lei, toda criança tem direitos fundamentais garantidos pelo Estado.</p>
+                
+                <div class="direitos-lista">
+                    <div class="direito-card">
+                        <h4><i class="fas fa-shield-alt" style="margin-right: 8px;"></i>Direito à Proteção</h4>
+                        <p>Toda criança tem direito à proteção contra abuso físico, psicológico, negligência e exploração.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-book" style="margin-right: 8px;"></i>Direito à Educação</h4>
+                        <p>Acesso garantido à educação pública de qualidade e ensino fundamental obrigatório gratuito.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-heartbeat" style="margin-right: 8px;"></i>Direito à Saúde</h4>
+                        <p>Atendimento médico e odontológico pelo SUS, vacinação obrigatória e acompanhamento infantil.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-home" style="margin-right: 8px;"></i>Direito à Família</h4>
+                        <p>Convivência familiar segura, guarda legal e registro de nascimento obrigatório gratuito.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-gift" style="margin-right: 8px;"></i>Direito ao Lazer</h4>
+                        <p>Acesso a atividades recreativas, esportes e diversão apropriados para o desenvolvimento.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-balance-scale" style="margin-right: 8px;"></i>Proteção Legal</h4>
+                        <p>Estatuto da Criança e do Adolescente garante direitos especiais. Exploração infantil é crime.</p>
+                    </div>
+                </div>
+
+                <div class="stats-fase">
+                    <h3>📋 Saiba Mais</h3>
+                    <p>Denúncias de violação: Disque 100 (Direitos Humanos) ou Conselho Tutelar da sua cidade</p>
+                </div>
+            </div>
+
+            <!-- ADOLESCENTE -->
+            <div id="adolescente" class="conteudo-fase">
+                <h2><i class="fas fa-graduation-cap" style="color: #A51C30; margin-right: 10px;"></i>Direitos do Adolescente (12-18 anos)</h2>
+                <p class="subtitulo">Adolescentes possuem direitos específicos e começam a ter responsabilidades civis e penais limitadas.</p>
+                
+                <div class="direitos-lista">
+                    <div class="direito-card">
+                        <h4><i class="fas fa-gavel" style="margin-right: 8px;"></i>Sistema Infracional</h4>
+                        <p>Adolescente acusado de ato infracional tem direito a defesa e julgamento no sistema especial.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-briefcase" style="margin-right: 8px;"></i>Direito ao Trabalho</h4>
+                        <p>A partir dos 14 anos pode trabalhar como aprendiz. Trabalho noturno e perigoso é proibido.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-vote-yea" style="margin-right: 8px;"></i>Direito Político</h4>
+                        <p>A partir dos 16 anos, alistamento eleitoral facultativo e direito de voto.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-credit-card" style="margin-right: 8px;"></i>Capacidade Civil</h4>
+                        <p>Não pode contratar, fazer empréstimos ou abrir empresas sem autorização dos responsáveis.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-phone" style="margin-right: 8px;"></i>Privacidade Digital</h4>
+                        <p>Direito à privacidade na internet e proteção contra exploração sexual online.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-heart" style="margin-right: 8px;"></i>Liberdade de Expressão</h4>
+                        <p>Direito de expressar opinião, mas com responsabilidade civil pelos danos causados.</p>
+                    </div>
+                </div>
+
+                <div class="stats-fase">
+                    <h3>📋 Saiba Mais</h3>
+                    <p>Infrações graves podem resultar em medidas socioeducativas. Procure orientação jurídica!</p>
+                </div>
+            </div>
+
+            <!-- ADULTO -->
+            <div id="adulto" class="conteudo-fase">
+                <h2><i class="fas fa-user-check" style="color: #A51C30; margin-right: 10px;"></i>Direitos do Adulto (18-60 anos)</h2>
+                <p class="subtitulo">Adultos têm plena capacidade jurídica e responsabilidades civis e penais completas.</p>
+                
+                <div class="direitos-lista">
+                    <div class="direito-card">
+                        <h4><i class="fas fa-legal" style="margin-right: 8px;"></i>Direito de Propriedade</h4>
+                        <p>Pode adquirir imóveis, contratar, fazer empréstimos e gerenciar bens livremente.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-ring" style="margin-right: 8px;"></i>Direito Matrimonial</h4>
+                        <p>Pode se casar, divorciarse e tem direitos e deveres no regime de bens escolhido.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-briefcase" style="margin-right: 8px;"></i>Direito do Trabalho</h4>
+                        <p>Direito a salário mínimo, 13º, férias, seguro-desemprego e aposentadoria.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-home" style="margin-right: 8px;"></i>Direito ao Imóvel</h4>
+                        <p>Pode requerer imóvel urbano não edificado ou habitação pelo Direito de Moradia.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-landmark" style="margin-right: 8px;"></i>Deveres Legais</h4>
+                        <p>Responsabilidade criminal por atos praticados, plenamente imputável perante a lei.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-file-contract" style="margin-right: 8px;"></i>Autonomia Contratual</h4>
+                        <p>Liberdade para negociar, contratar e estabelecer relações jurídicas com terceiros.</p>
+                    </div>
+                </div>
+
+                <div class="stats-fase">
+                    <h3>📋 Saiba Mais</h3>
+                    <p>Conhecer seus direitos é essencial. Procure um advogado em casos de dúvida sobre contratos.</p>
+                </div>
+            </div>
+
+            <!-- IDOSO -->
+            <div id="idoso" class="conteudo-fase">
+                <h2><i class="fas fa-birthday-cake" style="color: #A51C30; margin-right: 10px;"></i>Direitos do Idoso (60+ anos)</h2>
+                <p class="subtitulo">Idosos têm proteção especial pela lei e direitos específicos para garantir dignidade e bem-estar.</p>
+                
+                <div class="direitos-lista">
+                    <div class="direito-card">
+                        <h4><i class="fas fa-money-bill" style="margin-right: 8px;"></i>Aposentadoria</h4>
+                        <p>Direito à aposentadoria por idade, contribuição ou tempo de serviço. Pensão para dependentes.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-hospital" style="margin-right: 8px;"></i>Saúde Prioritária</h4>
+                        <p>Atendimento com prioridade em filas de saúde. Acesso a medicamentos e tratamentos.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-shield-alt" style="margin-right: 8px;"></i>Proteção contra Maus-tratos</h4>
+                        <p>Proteção legal contra abuso, exploração, abandono e violência. Crime punível.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-bus" style="margin-right: 8px;"></i>Benefícios Sociais</h4>
+                        <p>Passe livre em transportes, desconto em ingressos de cinema e eventos culturais.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-family" style="margin-right: 8px;"></i>Convivência Familiar</h4>
+                        <p>Direito à convivência com a família e proteção especial em asilos e casas de repouso.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-gavel" style="margin-right: 8px;"></i>Curatela</h4>
+                        <p>Se necesário, nomeação de curador para gerenciar bens, mas com direitos preservados.</p>
+                    </div>
+                </div>
+
+                <div class="stats-fase">
+                    <h3>📋 Saiba Mais</h3>
+                    <p>Idosos vítimas de negligência ou abuso: Disque 100 ou delegacia mais próxima</p>
+                </div>
+            </div>
+
+            <!-- PCD -->
+            <div id="deficiencia" class="conteudo-fase">
+                <h2><i class="fas fa-wheelchair" style="color: #A51C30; margin-right: 10px;"></i>Direitos da Pessoa com Deficiência</h2>
+                <p class="subtitulo">Pessoas com deficiência têm direitos especiais garantidos pela Constituição e legislação específica.</p>
+                
+                <div class="direitos-lista">
+                    <div class="direito-card">
+                        <h4><i class="fas fa-graduation-cap" style="margin-right: 8px;"></i>Educação Inclusiva</h4>
+                        <p>Acesso a educação em escolas regulares com adaptações necessárias e apoio de intérprete.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-briefcase" style="margin-right: 8px;"></i>Trabalho Protegido</h4>
+                        <p>Lei de cotas em empresas, reabilitação profissional e adaptação do ambiente de trabalho.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-ramp" style="margin-right: 8px;"></i>Acessibilidade</h4>
+                        <p>Direito à acessibilidade em espaços públicos, transportes, internet e edificações.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-hospital" style="margin-right: 8px;"></i>Saúde e Reabilitação</h4>
+                        <p>Atendimento especializado, próteses, órteses e dispositivos de assistência gratuitos.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-money-bill-alt" style="margin-right: 8px;"></i>Benefícios Financeiros</h4>
+                        <p>Auxílio-inclusão, benefício de prestação continuada (BPC) para deficientes carentes.</p>
+                    </div>
+                    <div class="direito-card">
+                        <h4><i class="fas fa-handshake" style="margin-right: 8px;"></i>Participação Social</h4>
+                        <p>Direito de participar da vida em comunidade e acesso a atividades culturais adaptadas.</p>
+                    </div>
+                </div>
+
+                <div class="stats-fase">
+                    <h3>📋 Saiba Mais</h3>
+                    <p>Denúncias de discriminação: Ministério Público do Trabalho ou órgãos de defesa dos direitos</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-container">
+            <div class="rodape-coluna">
+                <h3>Recursos Úteis</h3>
+                <ul>
+                    <li><a href="#">Legislação Relevante</a></li>
+                    <li><a href="#">Contatos Importantes</a></li>
+                    <li><a href="#">Órgãos de Proteção</a></li>
+                </ul>
+            </div>
+            <div class="rodape-coluna">
+                <h3>Informações Legais</h3>
+                <ul>
+                    <li><a href="#">Aviso Legal</a></li>
+                    <li><a href="#">Privacidade</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                </ul>
+            </div>
+            <div class="rodape-coluna">
+                <h3>Suporte</h3>
+                <ul>
+                    <li><a href="#">Entre em Contato</a></li>
+                    <li><a href="#">Feedback</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="rodape-inferior">
+            <div class="copyright">
+                <p>Copyright © 2026 Descomplica Direito</p>
+            </div>
+            <div class="logo-rodape">
+                <img src="img/logo.png.png" alt="Logo Rodapé">
+                <p>INSTITUTO FEDERAL CATARINENSE - SOMBRIO</p>
+            </div>
+            <div class="redes-sociais">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function mostrarFase(fase) {
+            // Remover classe ativa de todas as abas
+            document.querySelectorAll('.aba-vida').forEach(aba => {
+                aba.classList.remove('ativa');
+            });
+
+            // Remover classe ativa de todo conteúdo
+            document.querySelectorAll('.conteudo-fase').forEach(conteudo => {
+                conteudo.classList.remove('ativo');
+            });
+
+            // Adicionar ativa na aba clicada
+            event.target.closest('.aba-vida').classList.add('ativa');
+
+            // Mostrar conteúdo da fase
+            document.getElementById(fase).classList.add('ativo');
+        }
+    </script>
+    <script src="main.js"></script>
+</body>
+</html>

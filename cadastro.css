@@ -1,0 +1,126 @@
+.auth-header {
+    position: relative;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 18px 42px rgba(0,0,0,0.08);
+    padding: 18px 24px;
+}
+
+.auth-header .esquerda-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+}
+
+.auth-header .logo-topo {
+    height: 74px;
+    width: auto;
+}
+
+.auth-header .submarca {
+    color: #555;
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.auth-header .nome-marca {
+    color: #1a1a1a;
+}
+
+.auth-header .direita-header {
+    gap: 16px;
+}
+
+.auth-header .submarca {
+    color: #d9d9d9;
+    font-size: 0.92rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.auth-page { padding: 32px 0 80px; }
+
+.auth-shell {
+    display: grid;
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: 0;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 24px 60px rgba(12, 18, 30, 0.18);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.auth-hero-card {
+    background: linear-gradient(145deg, #09111f 0%, #13253e 45%, #1d3753 100%);
+    color: #ffffff;
+    padding: 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-hero-card .eyebrow,
+.auth-form-card .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.24em;
+    font-size: 0.78rem;
+    color: #bfd6ff;
+    margin-bottom: 12px;
+}
+
+.auth-form-card .eyebrow-dark { color: #A51C30; }
+
+.auth-hero-card h1,
+.auth-form-card h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    line-height: 1.18;
+    margin-bottom: 14px;
+}
+
+.auth-hero-card h1 { font-size: 2.2rem; }
+.auth-hero-card .lead, .auth-form-card p { color: #e7edf5; line-height: 1.75; }
+.auth-form-card p { color: #555; }
+
+.auth-points { list-style: none; display: grid; gap: 12px; margin-top: 24px; }
+.auth-points li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.12); }
+.auth-points i { color: #FFD76A; }
+
+.auth-form-card { padding: 42px; background: #ffffff; }
+
+.secao-login {
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: none;
+    margin-bottom: 0;
+    max-width: none;
+}
+
+.secao-login h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2rem; color: #1a1a1a; margin-bottom: 12px; }
+.secao-login p { color: #555; line-height: 1.75; margin-bottom: 24px; }
+.secao-login .form-group { margin-bottom: 18px; }
+.secao-login label { display: block; margin-bottom: 8px; font-weight: 700; color: #333; }
+.secao-login input, .secao-login select { width: 100%; padding: 14px 16px; border: 1px solid #ddd; border-radius: 10px; font-size: 1rem; }
+.secao-login .radio-group { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
+.secao-login .radio-group label { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border: 1px solid #ddd; border-radius: 10px; cursor: pointer; margin: 0; }
+.secao-login .radio-group input[type="radio"] { accent-color: #A51C30; }
+.secao-login .radio-group input:checked + span { font-weight: 700; }
+.secao-login .auth-tip {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    background: rgba(165, 28, 48, 0.08);
+    color: #4a0f19;
+    font-size: 0.95rem;
+}
+.secao-login .auth-tip .material-icons { color: #a61f42; }
+.secao-login button.btn-gerar { width: 100%; }
+
+.feedback-inline { margin-top: 12px; color: #A51C30; font-size: 0.95rem; min-height: 1.2em; }

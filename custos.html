@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Custos - Descomplica Direito</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        /* Animações e Scroll (Igual ao Tradutor) */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        #nav-lista::-webkit-scrollbar, .abas-laterais::-webkit-scrollbar {
+            width: 5px;
+        }
+        
+        #nav-lista::-webkit-scrollbar-thumb, .abas-laterais::-webkit-scrollbar-thumb {
+            background: #A51C30;
+            border-radius: 10px;
+        }
+
+        .item-menu-sep:hover {
+            background-color: #f9f9f9;
+        }
+
+        .item-ativo {
+            background: #f4f4f4 !important;
+            border-left: 6px solid #A51C30 !important;
+            padding-left: 19px !important;
+        }
+    </style>
+</head>
+<body style="background-color: #f8f9fa; font-family: 'Lora', serif; margin: 0;">
+
+    <header class="header-juridico" style="background-color: #1a1a1a; padding: 20px; display: flex; justify-content: space-between; align-items: center; color: white;">
+        <div class="esquerda-header" style="display: flex; align-items: center; gap: 15px;">
+            <img src="img/logo.png.png" class="logo-topo" alt="Logo" style="height: 50px;">
+            <span class="nome-marca" style="font-family: 'Playfair Display', serif; font-size: 1.5rem;">Descomplica Direito</span>
+        </div>
+        <div class="direita-header" style="gap: 20px;">
+            <div class="login-container" onclick="window.location.href='cadastro.html'" title="Entrar ou Cadastrar">
+                <span class="material-icons">login</span>
+            </div>
+            <a href="index.html" class="btn-voltar" aria-label="Voltar ao início">← Voltar ao início</a>
+        </div>
+    </header>
+
+    <main class="conteudo-principal" style="padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
+        <section class="container-noticias" style="text-align: center;">
+            <h2 class="titulo-secao" style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #1a1a1a; margin-bottom: 10px;">Simulador de Custos Judiciais</h2>
+            <p class="subtitulo-secao" style="font-family: 'Lora', serif; color: #666; margin-bottom: 30px;">Entenda os valores estimados para cada tipo de ação.</p>
+
+            <div class="menu-content" style="display: flex; background: #fff; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: 600px; overflow: hidden; text-align: left;">
+                
+                <nav class="nav-principal" id="nav-lista" style="width: 350px; border-right: 1px solid #eee; background: #fdfdfd; overflow-y: auto;">
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li class="item-menu-sep" onclick="calcular(this, 'danos')" style="padding: 18px 25px; cursor: pointer; border-bottom: 1px solid #eee; transition: 0.2s;">
+                            <strong style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #1a1a1a;">Danos Morais</strong>
+                            <p style="margin: 5px 0 0; font-size: 0.85rem; color: #888;">Consumidor e ofensas.</p>
+                        </li>
+                        <li class="item-menu-sep" onclick="calcular(this, 'trabalhista')" style="padding: 18px 25px; cursor: pointer; border-bottom: 1px solid #eee; transition: 0.2s;">
+                            <strong style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #1a1a1a;">Ação Trabalhista</strong>
+                            <p style="margin: 5px 0 0; font-size: 0.85rem; color: #888;">Direitos do empregado.</p>
+                        </li>
+                        <li class="item-menu-sep" onclick="calcular(this, 'familia')" style="padding: 18px 25px; cursor: pointer; border-bottom: 1px solid #eee; transition: 0.2s;">
+                            <strong style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #1a1a1a;">Divórcio Litigioso</strong>
+                            <p style="margin: 5px 0 0; font-size: 0.85rem; color: #888;">Família e bens.</p>
+                        </li>
+                        <li class="item-menu-sep" onclick="calcular(this, 'pequenas')" style="padding: 18px 25px; cursor: pointer; border-bottom: 1px solid #eee; transition: 0.2s;">
+                            <strong style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #1a1a1a;">Pequenas Causas</strong>
+                            <p style="margin: 5px 0 0; font-size: 0.85rem; color: #888;">Juizado Especial.</p>
+                        </li>
+                        <li class="item-menu-sep" onclick="calcular(this, 'penal')" style="padding: 18px 25px; cursor: pointer; border-bottom: 1px solid #eee; transition: 0.2s;">
+                            <strong style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #1a1a1a;">Processo Penal</strong>
+                            <p style="margin: 5px 0 0; font-size: 0.85rem; color: #888;">Crimes.</p>
+                        </li>
+                        <li class="item-menu-sep" onclick="calcular(this, 'tributario')" style="padding: 18px 25px; cursor: pointer; border-bottom: 1px solid #eee; transition: 0.2s;">
+                            <strong style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #1a1a1a;">Processo Tributário</strong>
+                            <p style="margin: 5px 0 0; font-size: 0.85rem; color: #888;">Impostos.</p>
+                        </li>
+                        <li class="item-menu-sep" onclick="calcular(this, 'previdenciario')" style="padding: 18px 25px; cursor: pointer; border-bottom: 1px solid #eee; transition: 0.2s;">
+                            <strong style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #1a1a1a;">Previdenciário</strong>
+                            <p style="margin: 5px 0 0; font-size: 0.85rem; color: #888;">Benefícios e aposentadorias.</p>
+                        </li>
+                        <li class="item-menu-sep" onclick="calcular(this, 'empresarial')" style="padding: 18px 25px; cursor: pointer; border-bottom: 1px solid #eee; transition: 0.2s;">
+                            <strong style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #1a1a1a;">Empresarial</strong>
+                            <p style="margin: 5px 0 0; font-size: 0.85rem; color: #888;">Contratos e recuperação judicial.</p>
+                        </li>
+                        <li class="item-menu-sep" onclick="calcular(this, 'extrajudicial')" style="padding: 18px 25px; cursor: pointer; border-bottom: 1px solid #eee; transition: 0.2s;">
+                            <strong style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #1a1a1a;">Extrajudicial</strong>
+                            <p style="margin: 5px 0 0; font-size: 0.85rem; color: #888;">Cartório, acordo e inventário.</p>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="abas-laterais" style="padding: 40px 60px; color: #1a1a1a; flex: 2; overflow-y: auto; background: #fff;">
+                    <div id="resultado-simulacao" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100%;">
+                        <div style="text-align: center; color: #bbb;">
+                            <span class="material-icons" style="font-size: 5rem; margin-bottom: 15px;">calculate</span>
+                            <h3 style="font-family: 'Playfair Display', serif;">Simulação Interativa</h3>
+                            <p style="font-family: 'Lora', serif;">Selecione uma causa ao lado para detalhar os custos.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+<script>
+const baseDeDados = {
+    danos:{
+        titulo:"Danos Morais",
+        valor:"R$ 600,00 - R$ 3.000,00",
+        topicos:[
+            "Custas Iniciais: São os primeiros valores pagos para abrir o processo. Ficam entre 1% e 2% do valor da causa, dependendo do estado. Esse valor é pago ao tribunal para dar início à ação.",
+            "Taxa de Citação: É o custo para avisar oficialmente a outra pessoa sobre o processo. Pode ser feita por correio ou por um oficial de justiça. Geralmente é um valor fixo.",
+            "Honorários: É o valor combinado com o advogado pelo trabalho dele. Pode ser: Um valor fixo no início, Um percentual sobre o valor ganho (geralmente entre 10% e 20%) ou uma mistura dos dois",
+            "Perícia (se necessário): Em alguns casos, é preciso um especialista (perito) para analisar alguma situação. Esse custo pode variar bastante, mas costuma ser mais alto.",
+            "Recursos (se houver): Se uma das partes não concordar com a decisão e quiser recorrer, pode ter que pagar novas taxas. Geralmente é cerca de 1% do valor da causa.",
+            "Sucumbência: Caso a pessoa perca, pode ter que pagar os honorários do advogado da outra parte. Esse valor costuma ficar entre 10% e 20% do valor da causa."
+        ]
+    },
+    trabalhista:{
+        titulo:"Ação Trabalhista",
+        valor:"R$ 0,00 inicial",
+        topicos:[
+            "Custos iniciais: Na maioria dos casos, o trabalhador não paga nada para iniciar o processo. Isso acontece porque a Justiça do Trabalho permite o pedido de justiça gratuita, principalmente para quem não tem condições de pagar.",
+            "Honorários do advogado: O valor é combinado entre o trabalhador e o advogado. Pode ser: Um percentual do valor ganho (ex: 20%); Um valor fixo ou os dois juntos",
+            "Perícia (se precisar): Em alguns casos, como acidente de trabalho ou doença, pode ser necessário um perito. Esse custo pode ser pago pela parte que perder ou dividido, dependendo da decisão do juiz.",
+            "Se houver recurso: Se alguma das partes quiser recorrer da decisão, podem existir novas taxas, geralmente pagas pela empresa.",
+            "Se perder o processo: O trabalhador pode ter que pagar: Honorários do advogado da outra parte (normalmente entre 5% e 15%) e alguns custos do processo",
+            "Se ganhar o processo: Normalmente, quem perde (a empresa) é quem paga os custos e parte dos honorários."]
+    },
+    familia:{
+        titulo:"Divórcio Litigioso",
+        valor:"R$ 0,00 ou até mais de R$ 20.000 + honorários",
+        topicos:["Normalmente entre 1% e 2% do valor dos bens envolvidos.",
+        "Honorários: Cada pessoa paga seu advogado. Pode ser valor fixo ou percentual (10% a 20%).",
+        "Perícia (se precisar): Pode ser necessário avaliar bens como casas, carros ou empresas. Esse custo pode ser dividido entre as partes ou pago por quem perder.",
+        "Se houver recurso: Se alguma das partes não concordar com a decisão, podem existir novas taxas.",
+        "Se perder o processo: Pode ter que pagar: Honorários do advogado da outra parte e parte dos custos do processo",
+        "Se ganhar o processo: A outra parte pode ser obrigada a pagar parte dos custos e honorários."]
+    
+ },
+    pequenas:{
+        titulo:"Pequenas Causas",
+        valor:"R$ 0,00 inicial",
+        topicos:[
+        "Na maioria dos casos, não há custo para iniciar o processo.",
+        "Não é obrigatório ter advogado até 20 salários mínimos. Se tiver, o valor é combinado.",
+        "Perícia (se precisar): Pode acontecer em alguns casos, mas é menos comum.",
+        "Se houver recurso: Podem existir taxas para recorrer da decisão.",
+        "Se perder o processo: Pode ter que pagar alguns custos e, em alguns casos, honorários.",
+        "Se ganhar o processo: A outra parte pode ser obrigada a pagar os custos.",
+        "Outros: Multa se faltar audiência."]
+    },
+    penal:{
+        titulo:"Processo Penal",
+        valor:"Custos variáveis",
+        topicos:["Inquérito policial.","Advogado ou defensor público.","Perícias técnicas.","Custas podem existir."]
+    },
+    tributario:{
+        titulo:"Processo Tributário",
+        valor:"Depende do imposto",
+        topicos:["Dívidas com governo.","Multas e juros.","Defesa contra cobrança.","Honorários especializados."]
+    },
+    previdenciario:{
+        titulo:"Previdenciário",
+        valor:"Sem custo inicial",
+        topicos:["Pedido no INSS.","Possível ação judicial.","Perícia médica.","Recebimento de atrasados."]
+    },
+    empresarial:{
+        titulo:"Empresarial",
+        valor:"R$ 1.000 a R$ 10.000+",
+        topicos:["Honorários altos.","Custas proporcionais.","Recuperação judicial.","Documentação complexa."]
+    },
+    administrativo:{
+        titulo:"Administrativo",
+        valor:"Geralmente gratuito",
+        topicos:["Multas.","Concursos.","Processos disciplinares.","Sem juiz."]
+    },
+    extrajudicial:{
+        titulo:"Extrajudicial",
+        valor:"R$ 200 a R$ 2.000",
+        topicos:["Feito em cartório.","Divórcio rápido.","Inventário simples.","Menos burocracia."]
+    }
+};
+function calcular(elemento, chave) {
+            // Resetar destaques
+            document.querySelectorAll('.item-menu-sep').forEach(el => el.classList.remove('item-ativo'));
+            // Destacar selecionado
+            elemento.classList.add('item-ativo');
+
+            const display = document.getElementById('resultado-simulacao');
+            const info = baseDeDados[chave];
+            let listaHtml = "";
+            
+            info.topicos.forEach(t => {
+                listaHtml += `<li style="margin-bottom:12px; line-height:1.6; color:#444;">${t}</li>`;
+            });
+
+            display.innerHTML = `
+                <div style="animation: fadeIn 0.4s ease-out; width: 100%;">
+                    <h2 style="color: #A51C30; font-family: 'Playfair Display', serif; font-size: 2.8rem; margin-bottom: 10px;">${info.titulo}</h2>
+                    <div style="background: #fdfdfd; border: 1px solid #eee; padding: 20px; border-radius: 6px; margin-bottom: 25px;">
+                        <p style="font-size: 0.8rem; text-transform: uppercase; color: #999; margin: 0;">Estimativa de Custo</p>
+                        <h3 style="font-size: 2.2rem; color: #1a1a1a; margin: 5px 0 0;">${info.valor}</h3>
+                    </div>
+                    <ul style="padding-left: 20px; font-size: 1.1rem;">${listaHtml}</ul>
+                    <p style="font-size: 0.8rem; color: #bbb; margin-top: 30px; font-style: italic; text-align: center;">
+                        *Valores baseados em médias de mercado. Consulte sempre um advogado.
+                    </p>
+                </div>`;
+        }
+    </script>
+</body>
+</html>

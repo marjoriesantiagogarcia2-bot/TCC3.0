@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linha do Tempo Jurídica - Descomplica Direito</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .timeline-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 40px;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: #A51C30;
+            top: 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+            margin-right: 51%;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 51%;
+            margin-right: 0;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: #A51C30;
+            border: 4px solid white;
+            border-radius: 50%;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .timeline-content:hover {
+            box-shadow: 0 8px 25px rgba(165, 28, 48, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .timeline-content h3 {
+            color: #A51C30;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .timeline-content p {
+            color: #666;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .fase-detalhes {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .fase-detalhes.ativo {
+            display: block;
+            animation: slideInUp 0.4s ease;
+        }
+
+        .fase-detalhes h4 {
+            color: #1a1a1a;
+            margin-top: 0;
+            font-size: 1.2rem;
+        }
+
+        .fase-detalhes ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .fase-detalhes li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .fase-detalhes li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #A51C30;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 70px;
+                margin-right: 0;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body class="page-processo">
+
+    <header class="header-juridico" style="background-color: #1a1a1a; position: relative; z-index: 100;">
+        <div class="esquerda-header">
+            <img src="img/logo.png.png" class="logo-topo" alt="Logo">
+            <span class="nome-marca">Descomplica Direito</span>
+        </div>
+        <div class="direita-header" style="gap: 20px;">
+            <div class="login-container" onclick="window.location.href='cadastro.html'" title="Entrar ou Cadastrar">
+                <span class="material-icons">login</span>
+            </div>
+            <a href="index.html" class="btn-voltar" aria-label="Voltar ao início">← Voltar ao início</a>
+        </div>
+    </header>
+
+    <main class="conteudo-principal">
+        <section class="container-noticias">
+            <h2 class="titulo-secao">Linha do Tempo Jurídica</h2>
+            <p class="subtitulo-secao">Entenda as etapas fundamentais de um processo judicial.</p>
+
+            <div class="timeline-container">
+                <div class="timeline">
+                    
+                    <!-- FASE 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot">1</div>
+                        <div class="timeline-content" onclick="toggleDetalhes(0)">
+                            <h3><i class="fas fa-file-contract"></i> Petição Inicial</h3>
+                            <p>O autor (quem entra com a ação) apresenta sua reclamação ao juiz, descrevendo os fatos e pedindo uma solução.</p>
+                        </div>
+                        <div class="fase-detalhes" id="detalhes-0">
+                            <h4>O Que Acontece:</h4>
+                            <ul>
+                                <li>Seu advogado redige a petição com os fatos do caso</li>
+                                <li>A petição é protocolada no tribunal</li>
+                                <li>O juiz recebe e analisa a petição</li>
+                                <li>Se válida, o processo é distribuído</li>
+                            </ul>
+                            <p style="margin-top: 15px; color: #A51C30; font-weight: bold;">⏱️ Duração: 5-15 dias</p>
+                        </div>
+                    </div>
+
+                    <!-- FASE 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot">2</div>
+                        <div class="timeline-content" onclick="toggleDetalhes(1)">
+                            <h3><i class="fas fa-bell"></i> Citação e Defesa</h3>
+                            <p>O réu (outro lado) é notificado sobre o processo e tem o direito de se defender apresentando sua versão dos fatos.</p>
+                        </div>
+                        <div class="fase-detalhes" id="detalhes-1">
+                            <h4>O Que Acontece:</h4>
+                            <ul>
+                                <li>O réu recebe notificação oficial (citação)</li>
+                                <li>O réu tem prazo para apresentar a contestação</li>
+                                <li>Se não contestar, pode perder de forma automática</li>
+                                <li>O juiz aprecia a defesa</li>
+                            </ul>
+                            <p style="margin-top: 15px; color: #A51C30; font-weight: bold;">⏱️ Duração: 15-30 dias (prazo de defesa)</p>
+                        </div>
+                    </div>
+
+                    <!-- FASE 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot">3</div>
+                        <div class="timeline-content" onclick="toggleDetalhes(2)">
+                            <h3><i class="fas fa-microscope"></i> Instrução e Provas</h3>
+                            <p>As partes apresentam evidências, documentos, testemunhas e fazem perguntas para comprovar suas alegações.</p>
+                        </div>
+                        <div class="fase-detalhes" id="detalhes-2">
+                            <h4>O Que Acontece:</h4>
+                            <ul>
+                                <li>Realização de audiências de instrução</li>
+                                <li>Apresentação de documentos e provas</li>
+                                <li>Depoimento de testemunhas</li>
+                                <li>Perícias técnicas, se necessário</li>
+                                <li>Interrogatório das partes</li>
+                            </ul>
+                            <p style="margin-top: 15px; color: #A51C30; font-weight: bold;">⏱️ Duração: 2-12 meses (pode variar muito)</p>
+                        </div>
+                    </div>
+
+                    <!-- FASE 4 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot">4</div>
+                        <div class="timeline-content" onclick="toggleDetalhes(3)">
+                            <h3><i class="fas fa-comments"></i> Alegações Finais</h3>
+                            <p>Ambas as partes fazem suas últimas argumentações antes do juiz decidir sobre o caso.</p>
+                        </div>
+                        <div class="fase-detalhes" id="detalhes-3">
+                            <h4>O Que Acontece:</h4>
+                            <ul>
+                                <li>Cada parte apresenta memoriais (argumentação escrita)</li>
+                                <li>Oportunidade de comentar as alegações do outro lado</li>
+                                <li>Último momento para convencer o juiz</li>
+                                <li>Processo fica concluso para sentença</li>
+                            </ul>
+                            <p style="margin-top: 15px; color: #A51C30; font-weight: bold;">⏱️ Duração: 15-30 dias</p>
+                        </div>
+                    </div>
+
+                    <!-- FASE 5 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot">5</div>
+                        <div class="timeline-content" onclick="toggleDetalhes(4)">
+                            <h3><i class="fas fa-gavel"></i> Sentença</h3>
+                            <p>O juiz analisa tudo e profere a sentença, decidindo quem tem razão e determinando as consequências.</p>
+                        </div>
+                        <div class="fase-detalhes" id="detalhes-4">
+                            <h4>O Que Acontece:</h4>
+                            <ul>
+                                <li>Juiz estuda todo o processo</li>
+                                <li>Redige a sentença fundamentada</li>
+                                <li>Publica a decisão</li>
+                                <li>Uma das partes pode recorrer</li>
+                            </ul>
+                            <p style="margin-top: 15px; color: #A51C30; font-weight: bold;">⏱️ Duração: 30-120 dias</p>
+                        </div>
+                    </div>
+
+                    <!-- FASE 6 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot">6</div>
+                        <div class="timeline-content" onclick="toggleDetalhes(5)">
+                            <h3><i class="fas fa-handshake"></i> Cumprimento da Sentença</h3>
+                            <p>Depois da decisão, a parte vencedora pode exigir que a obrigação seja cumprida pela outra parte.</p>
+                        </div>
+                        <div class="fase-detalhes" id="detalhes-5">
+                            <h4>O Que Acontece:</h4>
+                            <ul>
+                                <li>Parte vencedora requer o cumprimento da obrigação</li>
+                                <li>Podem ser cobrados valores, bens ou medidas específicas</li>
+                                <li>O juiz pode determinar penhora ou outras medidas</li>
+                                <li>Em alguns casos, a execução é feita por um oficial de justiça</li>
+                            </ul>
+                            <p style="margin-top: 15px; color: #A51C30; font-weight: bold;">⏱️ Duração: 1-12 meses</p>
+                        </div>
+                    </div>
+
+                    <!-- FASE 7 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot">7</div>
+                        <div class="timeline-content" onclick="toggleDetalhes(6)">
+                            <h3><i class="fas fa-arrow-up"></i> Recursos (Apelação)</h3>
+                            <p>Parte insatisfeita pode recorrer para um tribunal superior revisar a decisão do juiz.</p>
+                        </div>
+                        <div class="fase-detalhes" id="detalhes-6">
+                            <h4>O Que Acontece:</h4>
+                            <ul>
+                                <li>Parte recorrente apresenta apelação</li>
+                                <li>Tribunal superior recebe o processo</li>
+                                <li>Diversos juízes revisam a decisão</li>
+                                <li>Confirmam, anulam ou modificam sentença</li>
+                            </ul>
+                            <p style="margin-top: 15px; color: #A51C30; font-weight: bold;">⏱️ Duração: 6-24 meses (dependendo do tribunal)</p>
+                        </div>
+                    </div>
+
+                    <!-- FASE 8 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot">8</div>
+                        <div class="timeline-content" onclick="toggleDetalhes(7)">
+                            <h3><i class="fas fa-check-circle"></i> Trânsito em Julgado</h3>
+                            <p>A decisão fica definitiva e não pode mais ser mudada. Agora é obrigatória para todos.</p>
+                        </div>
+                        <div class="fase-detalhes" id="detalhes-7">
+                            <h4>O Que Acontece:</h4>
+                            <ul>
+                                <li>Prazo para novos recursos termina</li>
+                                <li>Decisão se torna definitiva</li>
+                                <li>Assume força de lei entre as partes</li>
+                                <li>Pode ser executada se necessário</li>
+                            </ul>
+                            <p style="margin-top: 15px; color: #A51C30; font-weight: bold;">✅ FIM DO PROCESSO</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- INFO IMPORTANTE -->
+            <div style="background: linear-gradient(135deg, #A51C30, #530707); color: white; padding: 40px; border-radius: 12px; margin-top: 60px; text-align: center;">
+                <h3 style="margin-top: 0;"><i class="fas fa-lightbulb"></i> Dica Importante</h3>
+                <p>Os prazos e duração do processo podem variar significativamente dependendo da complexidade do caso, do tribunal e da quantidade de recursos utilizados. Em média, um processo civil leva entre 1 a 5 anos.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-container">
+            <div class="rodape-coluna">
+                <h3>Informações Processuais</h3>
+                <ul>
+                    <li><a href="#">Códigos de Processo</a></li>
+                    <li><a href="#">Prazos Processuais</a></li>
+                    <li><a href="#">Recursos Disponíveis</a></li>
+                </ul>
+            </div>
+            <div class="rodape-coluna">
+                <h3>Informações Legais</h3>
+                <ul>
+                    <li><a href="#">Aviso Legal</a></li>
+                    <li><a href="#">Privacidade</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                </ul>
+            </div>
+            <div class="rodape-coluna">
+                <h3>Suporte</h3>
+                <ul>
+                    <li><a href="#">Entre em Contato</a></li>
+                    <li><a href="#">Feedback</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="rodape-inferior">
+            <div class="copyright">
+                <p>Copyright © 2026 Descomplica Direito</p>
+            </div>
+            <div class="logo-rodape">
+                <img src="img/logo.png.png" alt="Logo Rodapé">
+                <p>INSTITUTO FEDERAL CATARINENSE - SOMBRIO</p>
+            </div>
+            <div class="redes-sociais">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleDetalhes(index) {
+            const detalhes = document.getElementById('detalhes-' + index);
+            if (detalhes.classList.contains('ativo')) {
+                detalhes.classList.remove('ativo');
+            } else {
+                // Fechar todos os outros
+                document.querySelectorAll('.fase-detalhes').forEach(el => el.classList.remove('ativo'));
+                detalhes.classList.add('ativo');
+            }
+        }
+    </script>
+    <script src="main.js"></script>
+</body>
+</html>

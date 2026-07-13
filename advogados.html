@@ -1,0 +1,314 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advogados - Descomplica Direito</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="advogados.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .topo-pagina { max-width: 760px; margin-bottom: 40px; }
+        .topo-pagina h1 { font-size: 2.8rem; margin-bottom: 16px; }
+        .topo-pagina p { color: #555; line-height: 1.75; margin-bottom: 24px; }
+        .rodape { background: #1a1a1a; color: white; padding: 28px 0; }
+        .rodape p { color: #bbb; margin: 0; font-size: 0.95rem; }
+        .botao-header { margin-left: 18px; }
+        .header-juridico .direita-header a { text-decoration: none; color: white; font-weight: 700; }
+        .aviso-login { margin-bottom: 30px; padding: 22px 24px; border: 1px solid rgba(165,28,48,0.3); border-radius: 16px; background: rgba(255,255,255,0.95); }
+        .aviso-login strong { color: #A51C30; }
+    </style>
+</head>
+<body class="page-advogados">
+    <div id="menu-overlay" class="menu-overlay">
+        <div class="menu-header">
+            <span class="material-icons close-menu" id="btn-fechar-menu">close</span>
+        </div>
+        <div class="menu-content">
+            <nav class="nav-principal">
+                <ul>
+                    <li data-tab="inicio">
+                        <div class="menu-item-icon"><i class="fas fa-home"></i></div>
+                        <div class="menu-item-text">
+                            <a href="index.html">Início</a>
+                            <p>Retorne à página principal do portal.</p>
+                        </div>
+                    </li>
+                    <li data-tab="advogados">
+                        <div class="menu-item-icon"><i class="fas fa-user-tie"></i></div>
+                        <div class="menu-item-text">
+                            <a href="advogados.html">Advogados</a>
+                            <p>Conheça nossos profissionais e contatos próximos.</p>
+                        </div>
+                    </li>
+                    <li data-tab="gerador">
+                        <div class="menu-item-icon"><i class="fas fa-file-contract"></i></div>
+                        <div class="menu-item-text">
+                            <a href="gerador.html">Gerador de Documentos</a>
+                            <p>Crie contratos, declarações e outros documentos.</p>
+                        </div>
+                    </li>
+                    <li data-tab="login">
+                        <div class="menu-item-icon"><i class="fas fa-sign-in-alt"></i></div>
+                        <div class="menu-item-text">
+                            <a href="cadastro.html">Cadastro / Login</a>
+                            <p>Entre na sua conta como advogado ou pessoa normal.</p>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+            <div class="abas-laterais">
+                <div id="inicio" class="aba-conteudo ativa">
+                    <h2>Bem-vindo ao Descomplica Direito</h2>
+                    <p>Aqui você encontra advogados próximos e ferramentas para facilitar contato e atendimento.</p>
+                </div>
+                <div id="advogados" class="aba-conteudo">
+                    <h2>Contatos no seu bairro</h2>
+                    <p>Selecione um profissional e envie uma mensagem para agendar uma consulta jurídica.</p>
+                </div>
+                <div id="gerador" class="aba-conteudo">
+                    <h2>Gerador de Documentos</h2>
+                    <p>Use o gerador para preparar contratos e termos antes de falar com o advogado.</p>
+                </div>
+                <div id="login" class="aba-conteudo">
+                    <h2>Área de Login</h2>
+                    <p>Faça login como advogado ou pessoa normal, informe seus dados e siga com o atendimento.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="header-juridico" style="background-color: #1a1a1a; position: relative; z-index: 100;">
+        <div class="esquerda-header">
+            <img src="img/logo.png.png" class="logo-topo" alt="Logo Descomplica Direito">
+            <span class="nome-marca">Descomplica Direito</span>
+        </div>
+        <div class="direita-header" style="gap: 18px;">
+            <div class="login-container" onclick="window.location.href='cadastro.html'" title="Entrar ou Cadastrar">
+                <span class="material-icons">login</span>
+            </div>
+            <div class="menu-container" id="btn-menu">
+                <span class="menu-texto">MENU</span>
+                <div class="menu-barras"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="pagina-secundaria">
+        <div class="conteudo-pagina">
+            <div id="login-status" class="aviso-login"></div>
+
+            <section class="perfil-secao">
+                <div class="perfil-login">
+                    <h1>Login rápido e perfil</h1>
+                    <p>Informe se você é advogado ou pessoa normal e preencha seus dados para acessar contatos próximos.</p>
+                    <form id="perfil-form">
+                        <div class="radio-group">
+                            <label><input type="radio" name="perfil" value="advogado" required><span>Advogado</span></label>
+                            <label><input type="radio" name="perfil" value="pessoa" required><span>Pessoa Normal</span></label>
+                        </div>
+                        <div class="form-group">
+                            <label for="perfil-nome">Nome completo</label>
+                            <input type="text" id="perfil-nome" placeholder="Seu nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="perfil-email">E-mail</label>
+                            <input type="email" id="perfil-email" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="perfil-cidade">Cidade / Bairro</label>
+                            <input type="text" id="perfil-cidade" placeholder="Cidade e bairro" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="perfil-contato">Telefone / WhatsApp</label>
+                            <input type="text" id="perfil-contato" placeholder="(00) 90000-0000" required>
+                        </div>
+                        <button type="submit" class="btn-gerar">Salvar perfil</button>
+                        <p id="perfil-feedback" class="feedback"></p>
+                    </form>
+                </div>
+
+                <div class="contatos-perto">
+                    <h2>Advogados próximos</h2>
+                    <p>Buscamos advogados com atendimento local para que sua conexão seja rápida e prática.</p>
+                    <div class="advogados-grid">
+                        <article class="advogado-card">
+                            <h3>Dr. Felipe A. Carvalho</h3>
+                            <p>Especialista em direito civil e contratos. Atende na região central.</p>
+                            <div class="informacoes">
+                                <span><i class="fas fa-map-marker-alt"></i> Centro - SP</span>
+                                <span><i class="fas fa-clock"></i> Atendimento 9h às 18h</span>
+                                <span><i class="fas fa-phone"></i> (11) 91234-5678</span>
+                            </div>
+                            <a href="cadastro.html" class="card-btn">Entrar para contatar</a>
+                        </article>
+                        <article class="advogado-card">
+                            <h3>Dra. Camila Ribeiro</h3>
+                            <p>Atendimento em direito trabalhista e previdenciário. Próxima à Zona Sul.</p>
+                            <div class="informacoes">
+                                <span><i class="fas fa-map-marker-alt"></i> Zona Sul - SP</span>
+                                <span><i class="fas fa-clock"></i> Atendimento 10h às 17h</span>
+                                <span><i class="fas fa-phone"></i> (11) 99876-5432</span>
+                            </div>
+                            <a href="cadastro.html" class="card-btn">Entrar para contatar</a>
+                        </article>
+                        <article class="advogado-card">
+                            <h3>Dr. Rafael Santos</h3>
+                            <p>Especialista em direito penal. Atende em plantões e horários flexíveis.</p>
+                            <div class="informacoes">
+                                <span><i class="fas fa-map-marker-alt"></i> Barra Funda - SP</span>
+                                <span><i class="fas fa-clock"></i> Atendimento 08h às 20h</span>
+                                <span><i class="fas fa-phone"></i> (11) 92345-6789</span>
+                            </div>
+                            <a href="cadastro.html" class="card-btn">Entrar para contatar</a>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="como-funciona">
+                <h2>Como encontrar o advogado certo</h2>
+                <div class="pontos">
+                    <div class="ponto"><i class="fas fa-user-check"></i><p>Escolha seu tipo de usuário para receber opções mais relevantes ao seu perfil.</p></div>
+                    <div class="ponto"><i class="fas fa-map-marker-alt"></i><p>Use seu bairro e telefone para encontrar advogados perto de você.</p></div>
+                    <div class="ponto"><i class="fas fa-comments"></i><p>Entre em contato pelo login para conversar sobre seu caso de forma segura.</p></div>
+                </div>
+                <div class="advogados-grid" style="margin-top: 30px;">
+                    <article class="advogado-card">
+                        <h3>Atendimento humanizado</h3>
+                        <p>Orientação inicial para entender se o problema é de direito civil, trabalhista, previdenciário ou penal.</p>
+                    </article>
+                    <article class="advogado-card">
+                        <h3>Mais segurança</h3>
+                        <p>Seu cadastro cria um canal organizado para conversar com profissionais e guardar suas informações.</p>
+                    </article>
+                    <article class="advogado-card">
+                        <h3>Suporte próximo</h3>
+                        <p>Escolha profissionais com presença regional para facilitar o acompanhamento do seu caso.</p>
+                    </article>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+   
+    <footer class="rodape">
+        <div class="rodape-container">
+            <div class="rodape-coluna">
+                <h3>Guia do Cidadão</h3>
+                <ul>
+                    <li><a href="#">Consulta de Processos</a></li>
+                    <li><a href="#">Defensoria Pública</a></li>
+                    <li><a href="#">Glossário Jurídico</a></li>
+                </ul>
+            </div>
+            <div class="rodape-coluna">
+                <h3>Sobre o Projeto</h3>
+                <ul>
+                    <li><a href="#">Equipe de Desenvolvimento</a></li>
+                    <li><a href="#">Objetivo do Portal</a></li>
+                </ul>
+            </div>
+            <div class="rodape-coluna">
+                <h3>Links Úteis</h3>
+                <ul>
+                    <li><a href="https://www.cnj.jus.br/" target="_blank">Portal do CNJ</a></li>
+                    <li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank">Constituição Federal</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="rodape-inferior">
+            <div class="copyright">
+                <p>Copyright © 2026 Descomplica Direito</p>
+            </div>
+            <div class="logo-rodape">
+                <img src="img/logo.png.png" alt="Logo Rodapé">
+                <p>INSTITUTO FEDERAL CATARINENSE - SOMBRIO</p>
+            </div>
+            <div class="redes-sociais">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="db.js"></script>
+    <script src="auth.js"></script>
+    <script src="main.js"></script>
+    <script>
+        const loginBanner = document.getElementById('login-status');
+        const perfilForm = document.getElementById('perfil-form');
+        const perfilFeedback = document.getElementById('perfil-feedback');
+        
+        const currentUser = authManager.getCurrentUser();
+        const currentProfile = authManager.getCurrentProfile();
+
+        // Atualiza banner de login
+        if (loginBanner) {
+            if (currentUser) {
+                loginBanner.innerHTML = `<strong>✓ Logado como: ${currentUser.email}</strong> (${currentUser.tipo === 'advogado' ? 'Advogado' : 'Pessoa Normal'}). Complete seus dados para receber contatos.`;
+            } else {
+                loginBanner.innerHTML = '<strong>ℹ️ Aviso:</strong> faça <a href="cadastro.html" style="color: #A51C30; font-weight: bold;">login</a> para agendar e usar os advogados parceiros.';
+            }
+        }
+
+        // Preenche perfil se existir
+        if (currentProfile) {
+            document.getElementById('perfil-nome').value = currentProfile.nome || '';
+            document.getElementById('perfil-email').value = currentProfile.email || '';
+            document.getElementById('perfil-cidade').value = currentProfile.cidade || '';
+            document.getElementById('perfil-contato').value = currentProfile.contato || '';
+        }
+
+        function salvarPerfil(event) {
+            event.preventDefault();
+            
+            if (!currentUser) {
+                perfilFeedback.textContent = '❌ Você precisa estar logado para salvar um perfil.';
+                perfilFeedback.style.color = '#d32f2f';
+                return;
+            }
+
+            const perfil = document.querySelector('input[name="perfil"]:checked');
+            const nome = document.getElementById('perfil-nome').value.trim();
+            const email = document.getElementById('perfil-email').value.trim();
+            const cidade = document.getElementById('perfil-cidade').value.trim();
+            const contato = document.getElementById('perfil-contato').value.trim();
+
+            if (!perfil || !nome || !email || !cidade || !contato) {
+                perfilFeedback.textContent = '❌ Por favor, preencha todos os campos.';
+                perfilFeedback.style.color = '#d32f2f';
+                return;
+            }
+
+            const profileData = {
+                tipo: perfil.value,
+                nome,
+                email,
+                cidade,
+                contato
+            };
+
+            const result = authManager.updateCurrentProfile(profileData);
+            
+            if (result.success) {
+                perfilFeedback.textContent = '✓ Perfil salvo com sucesso! Você pode agora contatar um advogado próximo.';
+                perfilFeedback.style.color = '#388e3c';
+                setTimeout(() => perfilFeedback.textContent = '', 4000);
+            } else {
+                perfilFeedback.textContent = '❌ Erro ao salvar perfil: ' + result.message;
+                perfilFeedback.style.color = '#d32f2f';
+            }
+        }
+
+        if (perfilForm) {
+            perfilForm.addEventListener('submit', salvarPerfil);
+        }
+    </script>
+</body>
+</html>

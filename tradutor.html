@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tradutor de Juridiquês - Descomplica Direito</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="tradutor.css">
+</head>
+<body class="page-tradutor">
+    <div id="menu-overlay" class="menu-overlay">
+        <div class="menu-header">
+            <span class="material-icons close-menu" id="btn-fechar-menu">close</span>
+        </div>
+
+        <div class="menu-content">
+            <nav class="nav-principal">
+                <ul>
+                    <li onmouseover="mostrarAba('inicio')">
+                        <a href="index.html">Início</a>
+                        <p>Retorne à página principal do portal.</p>
+                    </li>
+                    <li onmouseover="mostrarAba('tradutor')">
+                        <a href="tradutor.html">Tradutor de Juridiquês</a>
+                        <p>Transforme termos complexos em linguagem simples.</p>
+                    </li>
+                    <li onmouseover="mostrarAba('gerador')">
+                        <a href="gerador.html">Gerador de Documentos</a>
+                        <p>Crie contratos e declarações simples rapidamente.</p>
+                    </li>
+                    <li onmouseover="mostrarAba('processo')">
+                        <a href="processojudicial.html">Linha do Tempo Jurídica</a>
+                        <p>Entenda as etapas de um processo judicial.</p>
+                    </li>
+                    <li onmouseover="mostrarAba('custos')">
+                        <a href="custos.html">Simulador de Custos</a>
+                        <p>Estime taxas judiciais e honorários.</p>
+                    </li>
+                    <li onmouseover="mostrarAba('guia')">
+                        <a href="guia.html">Guia de Direitos</a>
+                        <p>Direitos específicos para cada fase da vida.</p>
+                    </li>
+                    <li data-tab="advogados">
+                        <div class="menu-item-icon"><i class="fas fa-user-tie"></i></div>
+                        <div class="menu-item-text">
+                            <a href="advogados.html">Advogados Parceiros</a>
+                            <p>Conheça profissionais preparados para orientar seu caso.</p>
+                        </div>
+                    </li>
+                    <li data-tab="login">
+                        <div class="menu-item-icon"><i class="fas fa-sign-in-alt"></i></div>
+                        <div class="menu-item-text">
+                            <a href="cadastro.html">Cadastro / Login</a>
+                            <p>Acesse sua conta e gerencie seus documentos.</p>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <header class="header-juridico">
+        <div class="esquerda-header">
+            <img src="img/logo.png.png" class="logo-topo" alt="Logo Descomplica Direito">
+            <span class="nome-marca">Descomplica Direito</span>
+        </div>
+        <div class="direita-header">
+            <a class="login-pill" href="cadastro.html" title="Entrar ou Cadastrar">
+                <span class="material-icons">person</span>
+                <span>Entrar</span>
+            </a>
+            <div class="search-container">
+                <span class="material-icons">search</span>
+                <span>Pesquisar</span>
+            </div>
+            <div class="menu-container" id="btn-menu">
+                <span class="menu-texto">Menu</span>
+                <div class="menu-barras"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+        <div id="aba-pesquisa" class="aba-pesquisa">
+            <span class="material-icons close-btn">close</span>
+            <div class="search-panel-inner">
+                <div class="search-input-row">
+                    <input type="text" placeholder="Pesquisar páginas, temas ou direitos" id="search-input">
+                    <button type="button" class="search-submit" id="search-submit">Ir</button>
+                </div>
+                <div id="search-results" class="search-results" aria-live="polite"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="conteudo-principal" style="padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
+        <section class="container-noticias" style="text-align: center;">
+            <h2 class="titulo-secao" style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #1a1a1a;">Tradutor de Juridiquês</h2>
+            <p class="subtitulo-secao" style="font-family: 'Lora', serif; color: #666; margin-bottom: 30px;">Clique em um termo para ver a explicação descomplicada.</p>
+
+            <div class="menu-content">
+                
+                <nav class="nav-principal">
+                    
+                    <div style="padding: 20px; border-bottom: 1px solid #eee; background: #fff;">
+                        <input type="text" id="input-pesquisa" placeholder="Buscar termo..." 
+                            style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-family: 'Lora', serif; outline: none; transition: 0.3s; box-sizing: border-box;">
+                    </div>
+                    
+                    <ul id="lista-termos"></ul>
+                </nav>
+
+                <div class="abas-laterais">
+                    <div id="display-explicacao">
+                        <div id="vazio" style="text-align: center; color: #bbb;">
+                            <span class="material-icons" style="font-size: 5rem; margin-bottom: 15px;">gavel</span>
+                            <h3 style="font-family: 'Playfair Display', serif;">Selecione um termo ao lado</h3>
+                            <p style="font-family: 'Lora', serif;">A tradução aparecerá aqui instantaneamente.</p>
+                        </div>
+
+                        <div id="conteudo-termo" style="display: none;">
+                            <h2 id="titulo-termo" style="color: #A51C30; font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 20px;"></h2>
+                            <p id="texto-termo" style="font-family: 'Lora', serif; font-size: 1.3rem; line-height: 1.8; color: #333;"></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
+        <div class="cookie-banner__content">
+            <strong>Este site usa cookies</strong>
+            <p>Utilizamos cookies para melhorar sua experiência e lembrar suas preferências.</p>
+        </div>
+        <div class="cookie-banner__actions">
+            <button type="button" class="cookie-btn cookie-btn--secondary" id="cookie-decline">Recusar</button>
+            <button type="button" class="cookie-btn" id="cookie-accept">Aceitar</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="cookie-banner.js"></script>
+    <script src="tradutor.js"></script>
+</body>
+</html>

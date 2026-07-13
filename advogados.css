@@ -1,0 +1,59 @@
+.advogados-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+}
+
+.advogado-card {
+    background: #fff;
+    border: 1px solid #e8e4e1;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.advogado-card:hover { transform: translateY(-6px); border-color: #A51C30; }
+
+.advogado-card h3 { margin-bottom: 10px; color: #1a1a1a; }
+.advogado-card p { color: #555; line-height: 1.75; margin-bottom: 18px; }
+.advogado-card .detalhes { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; color: #6d6d6d; font-size: 0.95rem; }
+.advogado-card .detalhes span { display: inline-flex; align-items: center; gap: 8px; }
+.advogado-card .detalhes span i { color: #A51C30; }
+.advogado-card .card-btn { display: inline-block; padding: 12px 24px; background: #1a1a1a; color: white; border-radius: 10px; text-decoration: none; font-weight: 700; }
+.advogado-card .card-btn:hover { background: #530707; }
+
+.page-advogados .perfil-login,
+.page-advogados .contatos-perto,
+.page-advogados .como-funciona {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-advogados .perfil-login h1,
+.page-advogados .perfil-login h2,
+.page-advogados .contatos-perto h2,
+.page-advogados .como-funciona h2 { color: #1a1a1a; margin-bottom: 18px; }
+.page-advogados .perfil-login p, .page-advogados .contatos-perto p, .page-advogados .como-funciona p { color: #555; line-height: 1.75; margin-bottom: 24px; }
+.page-advogados .perfil-login .form-group { margin-bottom: 20px; }
+.page-advogados .perfil-login label { display: block; margin-bottom: 10px; font-weight: 700; color: #333; }
+.page-advogados .perfil-login input, .page-advogados .perfil-login select { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid #ddd; font-size: 1rem; }
+.page-advogados .perfil-login .radio-group { display: grid; grid-template-columns: repeat(2, minmax(140px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.page-advogados .perfil-login .radio-group label { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border: 1px solid #ddd; border-radius: 12px; cursor: pointer; transition: border-color 0.25s ease, background 0.25s ease; }
+.page-advogados .perfil-login .radio-group input[type="radio"] { accent-color: #A51C30; }
+.page-advogados .perfil-login .radio-group input:checked + span { font-weight: 700; }
+.page-advogados .perfil-login .radio-group input:checked { border-color: #A51C30; background: rgba(165, 28, 48, 0.06); }
+.page-advogados .contatos-perto .advogados-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+.page-advogados .contatos-perto .advogado-card { border-radius: 18px; padding: 24px; box-shadow: 0 15px 30px rgba(0,0,0,0.05); border: 1px solid #eee; }
+.page-advogados .contatos-perto .advogado-card h3 { margin-bottom: 10px; }
+.page-advogados .contatos-perto .informacoes { display: grid; gap: 12px; margin-bottom: 18px; color: #555; }
+.page-advogados .contatos-perto .informacoes span { display: flex; align-items: center; gap: 10px; }
+.page-advogados .contatos-perto .card-btn { padding: 12px 22px; }
+.page-advogados .como-funciona .pontos { display: grid; gap: 18px; }
+.page-advogados .como-funciona .ponto { display: flex; gap: 16px; align-items: flex-start; }
+.page-advogados .como-funciona .ponto i { font-size: 1.7rem; color: #A51C30; margin-top: 4px; }

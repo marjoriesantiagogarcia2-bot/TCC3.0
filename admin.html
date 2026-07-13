@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Admin - Descomplica Direito</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        body { background: #f4f4f4; }
+        .admin-container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .admin-header { background: #A51C30; color: white; padding: 30px; border-radius: 8px; margin-bottom: 30px; }
+        .admin-header h1 { margin: 0; font-family: 'Playfair Display', serif; font-size: 2.5rem; }
+        .admin-header p { margin: 10px 0 0 0; opacity: 0.9; }
+        
+        .section { background: white; padding: 30px; border-radius: 8px; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .section h2 { color: #1a1a1a; margin-top: 0; border-bottom: 2px solid #A51C30; padding-bottom: 15px; }
+        
+        .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-primary { background: #A51C30; color: white; }
+        .btn-primary:hover { background: #530707; }
+        .btn-secondary { background: #ddd; color: #333; }
+        .btn-secondary:hover { background: #bbb; }
+        .btn-danger { background: #d32f2f; color: white; }
+        .btn-danger:hover { background: #b71c1c; }
+        .btn-success { background: #388e3c; color: white; }
+        .btn-success:hover { background: #2e7d32; }
+        
+        .data-display { background: #f9f9f9; padding: 15px; border-radius: 5px; border-left: 4px solid #A51C30; margin: 10px 0; max-height: 400px; overflow-y: auto; font-family: 'Courier New', monospace; font-size: 0.9rem; white-space: pre-wrap; word-wrap: break-word; }
+        .data-display.empty { color: #999; }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: 'Lora', serif; }
+        
+        .alert { padding: 15px; border-radius: 5px; margin-bottom: 15px; }
+        .alert-success { background: #c8e6c9; color: #2e7d32; border: 1px solid #81c784; }
+        .alert-danger { background: #ffcdd2; color: #b71c1c; border: 1px solid #ef5350; }
+        .alert-info { background: #bbdefb; color: #0d47a1; border: 1px solid #64b5f6; }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #f5f5f5; font-weight: bold; }
+        tr:hover { background: #f9f9f9; }
+        
+        .warning { color: #f57f17; font-weight: bold; }
+        .success { color: #388e3c; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>🔧 Painel Administrativo</h1>
+            <p>Gerenciamento de banco de dados e autenticação - Descomplica Direito</p>
+        </div>
+
+        <!-- SEÇÃO 1: ESTATÍSTICAS -->
+        <div class="section">
+            <h2>📊 Estatísticas do Sistema</h2>
+            <button class="btn btn-primary" onclick="loadStats()">Atualizar Estatísticas</button>
+            <div id="stats-display" class="data-display empty">Clique para carregar...</div>
+        </div>
+
+        <!-- SEÇÃO 2: USUÁRIOS -->
+        <div class="section">
+            <h2>👥 Gerenciar Usuários</h2>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="listAllUsers()">Listar Todos</button>
+                <button class="btn btn-secondary" onclick="clearUsersList()">Limpar</button>
+            </div>
+            <div id="users-display" class="data-display empty">Clique em "Listar Todos" para carregar...</div>
+        </div>
+
+        <!-- SEÇÃO 3: CRIAR USUÁRIO TESTE -->
+        <div class="section">
+            <h2>➕ Criar Usuário Teste</h2>
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" id="test-email" placeholder="usuario@exemplo.com" value="teste@direit.com">
+            </div>
+            <div class="form-group">
+                <label>Tipo:</label>
+                <select id="test-tipo">
+                    <option value="pessoa">Pessoa Normal</option>
+                    <option value="advogado">Advogado</option>
+                </select>
+            </div>
+            <button class="btn btn-success" onclick="createTestUser()">Criar Usuário</button>
+            <div id="create-user-result" style="margin-top: 10px;"></div>
+        </div>
+
+        <!-- SEÇÃO 4: TESTAR LOGIN -->
+        <div class="section">
+            <h2>🔐 Testar Login</h2>
+            <div class="alert alert-info">
+                Use um dos usuários existentes para testar o login.
+            </div>
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" id="login-email" placeholder="usuario@exemplo.com">
+            </div>
+            <div class="form-group">
+                <label>Senha:</label>
+                <input type="password" id="login-password" placeholder="Senha">
+            </div>
+            <button class="btn btn-primary" onclick="testLogin()">Testar Login</button>
+            <div id="login-result" style="margin-top: 10px;"></div>
+        </div>
+
+        <!-- SEÇÃO 5: SESSÕES -->
+        <div class="section">
+            <h2>🕐 Sessões Ativas</h2>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="listSessions()">Listar Sessões</button>
+                <button class="btn btn-danger" onclick="clearExpiredSessions()">Limpar Expiradas</button>
+            </div>
+            <div id="sessions-display" class="data-display empty">Clique para carregar...</div>
+        </div>
+
+        <!-- SEÇÃO 6: BANCO DE DADOS -->
+        <div class="section">
+            <h2>💾 Banco de Dados</h2>
+            <div class="alert alert-danger warning">
+                ⚠️ As operações abaixo afetam todos os dados. Use com cuidado!
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-secondary" onclick="exportDatabase()">Exportar JSON</button>
+                <button class="btn btn-secondary" onclick="viewDatabase()">Visualizar Completo</button>
+                <button class="btn btn-danger" onclick="resetDatabase()">🔴 Resetar BD</button>
+            </div>
+            <div id="db-display" class="data-display empty">Clique para carregar...</div>
+        </div>
+
+        <!-- SEÇÃO 7: INFORMAÇÕES -->
+        <div class="section">
+            <h2>ℹ️ Informações do Sistema</h2>
+            <table>
+                <tr>
+                    <td><strong>Versão do BD:</strong></td>
+                    <td id="db-version">-</td>
+                </tr>
+                <tr>
+                    <td><strong>Data de Criação:</strong></td>
+                    <td id="db-created">-</td>
+                </tr>
+                <tr>
+                    <td><strong>Navegador:</strong></td>
+                    <td id="browser-info">-</td>
+                </tr>
+                <tr>
+                    <td><strong>Espaço de Armazenamento:</strong></td>
+                    <td id="storage-info">-</td>
+                </tr>
+            </table>
+            <button class="btn btn-secondary" onclick="updateSystemInfo()">Atualizar</button>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        const SENHA_TESTE = 'Teste@123';
+
+        function loadStats() {
+            const display = document.getElementById('stats-display');
+            const db = descomplicaDB.getDB();
+            
+            const stats = {
+                'Total de Usuários': db.tables.users.length,
+                'Total de Perfis': db.tables.profiles.length,
+                'Sessões Ativas': db.tables.sessions.filter(s => s.isActive).length,
+                'Total de Documentos': db.tables.documents.length,
+                'Espaço Usado (bytes)': JSON.stringify(db).length.toLocaleString()
+            };
+
+            display.classList.remove('empty');
+            display.textContent = JSON.stringify(stats, null, 2);
+        }
+
+        function listAllUsers() {
+            const display = document.getElementById('users-display');
+            const users = descomplicaDB.getAllUsers();
+            
+            if (users.length === 0) {
+                display.classList.add('empty');
+                display.textContent = 'Nenhum usuário cadastrado.';
+                return;
+            }
+
+            display.classList.remove('empty');
+            display.textContent = JSON.stringify(users, null, 2);
+        }
+
+        function clearUsersList() {
+            document.getElementById('users-display').textContent = '';
+            document.getElementById('users-display').classList.add('empty');
+        }
+
+        function createTestUser() {
+            const email = document.getElementById('test-email').value.trim();
+            const tipo = document.getElementById('test-tipo').value;
+            const result = document.getElementById('create-user-result');
+
+            if (!email) {
+                result.innerHTML = '<div class="alert alert-danger">❌ Email obrigatório</div>';
+                return;
+            }
+
+            const createResult = descomplicaDB.createUser(email, SENHA_TESTE, tipo);
+
+            if (createResult.success) {
+                result.innerHTML = `<div class="alert alert-success">✓ Usuário criado com sucesso!<br>Email: ${email}<br>Senha: ${SENHA_TESTE}<br>Tipo: ${tipo}</div>`;
+            } else {
+                result.innerHTML = `<div class="alert alert-danger">❌ ${createResult.error}</div>`;
+            }
+        }
+
+        function testLogin() {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            const result = document.getElementById('login-result');
+
+            if (!email || !password) {
+                result.innerHTML = '<div class="alert alert-danger">❌ Email e senha obrigatórios</div>';
+                return;
+            }
+
+            const loginResult = authManager.login(email, password);
+
+            if (loginResult.success) {
+                result.innerHTML = `<div class="alert alert-success">✓ Login bem-sucedido!<br><strong>${loginResult.user.email}</strong> (${loginResult.user.tipo})<br>ID da Sessão: ${loginResult.user.sessionId}</div>`;
+            } else {
+                result.innerHTML = `<div class="alert alert-danger">❌ ${loginResult.message}</div>`;
+            }
+        }
+
+        function listSessions() {
+            const display = document.getElementById('sessions-display');
+            const db = descomplicaDB.getDB();
+            const sessions = db.tables.sessions;
+
+            if (sessions.length === 0) {
+                display.classList.add('empty');
+                display.textContent = 'Nenhuma sessão.';
+                return;
+            }
+
+            display.classList.remove('empty');
+            const activeSessions = sessions.map(s => ({
+                ...s,
+                statusText: s.isActive ? '🟢 Ativa' : '🔴 Inativa'
+            }));
+            display.textContent = JSON.stringify(activeSessions, null, 2);
+        }
+
+        function clearExpiredSessions() {
+            descomplicaDB.cleanupSessions();
+            alert('✓ Sessões expiradas limpas!');
+            listSessions();
+        }
+
+        function exportDatabase() {
+            const db = descomplicaDB.getDB();
+            const dataStr = JSON.stringify(db, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `descomplicadireito_backup_${new Date().toISOString()}.json`;
+            link.click();
+            alert('✓ Banco de dados exportado com sucesso!');
+        }
+
+        function viewDatabase() {
+            const display = document.getElementById('db-display');
+            const db = descomplicaDB.getDB();
+            display.classList.remove('empty');
+            display.textContent = JSON.stringify(db, null, 2);
+        }
+
+        function resetDatabase() {
+            descomplicaDB.resetDB();
+        }
+
+        function updateSystemInfo() {
+            const db = descomplicaDB.getDB();
+            document.getElementById('db-version').textContent = db.version || '1.0';
+            document.getElementById('db-created').textContent = new Date(db.createdAt).toLocaleString('pt-BR');
+            document.getElementById('browser-info').textContent = navigator.userAgent.substring(0, 50) + '...';
+            
+            const totalSize = new Blob([JSON.stringify(db)]).size;
+            const maxStorage = 5 * 1024 * 1024; // 5MB localStorage limit
+            const percentage = ((totalSize / maxStorage) * 100).toFixed(2);
+            document.getElementById('storage-info').textContent = `${(totalSize / 1024).toFixed(2)} KB / 5 MB (${percentage}%)`;
+        }
+
+        // Inicializa ao carregar
+        updateSystemInfo();
+    </script>
+</body>
+</html>

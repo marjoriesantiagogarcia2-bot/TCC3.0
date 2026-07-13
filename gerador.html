@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Documentos - Descomplica Direito</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        .pagina-secundaria {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .conteudo-pagina {
+            flex: 1;
+            padding: 80px 40px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .secao-gerador {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .gerador-form {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #1a1a1a;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: 'Lora', serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #A51C30;
+            box-shadow: 0 0 0 3px rgba(165, 28, 48, 0.1);
+        }
+
+        .btn-gerar {
+            background: #A51C30;
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-gerar:hover {
+            background: #530707;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(165, 28, 48, 0.3);
+        }
+
+        .gerador-preview {
+            background: #f9f9f9;
+            padding: 40px;
+            border-radius: 12px;
+            border-left: 4px solid #A51C30;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .documento-preview {
+            background: white;
+            padding: 30px;
+            min-height: 400px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            display: none;
+        }
+
+        .documento-preview.ativo {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .template-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .template-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #ddd;
+        }
+
+        .template-card:hover {
+            border-color: #A51C30;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(165, 28, 48, 0.15);
+        }
+
+        .template-card i {
+            font-size: 2.5rem;
+            color: #A51C30;
+            margin-bottom: 12px;
+        }
+
+        .template-card h4 {
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .template-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .secao-gerador {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .conteudo-pagina {
+                padding: 60px 20px 40px;
+            }
+        }
+    </style>
+</head>
+<body class="page-gerador">
+    <header class="header-juridico" style="background-color: #1a1a1a; position: relative; z-index: 100;">
+        <div class="esquerda-header">
+            <img src="img/logo.png.png" class="logo-topo" alt="Logo">
+            <span class="nome-marca">Descomplica Direito</span>
+        </div>
+        <div class="direita-header">
+            <div class="login-container" onclick="window.location.href='cadastro.html'" title="Entrar ou Cadastrar">
+                <span class="material-icons">login</span>
+            </div>
+            <a href="index.html" class="btn-voltar" aria-label="Voltar ao início">← Voltar ao início</a>
+        </div>
+    </header>
+
+    <main class="pagina-secundaria">
+        <div class="conteudo-pagina">
+            <h1 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #1a1a1a; margin-bottom: 10px;">Gerador de Documentos</h1>
+            <p style="color: #666; font-size: 1.1rem; margin-bottom: 40px;">Crie documentos legais personalizados de forma simples e segura. Escolha um template e preencha os dados.</p>
+
+            <!-- TEMPLATES -->
+            <div class="template-cards">
+                <div class="template-card" onclick="selecionarTemplate('locacao')">
+                    <i class="fas fa-home"></i>
+                    <h4>Contrato de Locação</h4>
+                    <p>Para aluguel de imóvel residencial</p>
+                </div>
+                <div class="template-card" onclick="selecionarTemplate('procuracao')">
+                    <i class="fas fa-file-signature"></i>
+                    <h4>Procuração Simples</h4>
+                    <p>Autorizar representação legal</p>
+                </div>
+                <div class="template-card" onclick="selecionarTemplate('declaracao')">
+                    <i class="fas fa-certificate"></i>
+                    <h4>Declaração</h4>
+                    <p>Declaração de renda ou residência</p>
+                </div>
+                <div class="template-card" onclick="selecionarTemplate('acordo')">
+                    <i class="fas fa-handshake"></i>
+                    <h4>Acordo de Parcelamento</h4>
+                    <p>Parcelar uma dívida</p>
+                </div>
+                <div class="template-card" onclick="selecionarTemplate('rescisao')">
+                    <i class="fas fa-times-circle"></i>
+                    <h4>Rescisão de Contrato</h4>
+                    <p>Encerrar contrato existente</p>
+                </div>
+                <div class="template-card" onclick="selecionarTemplate('doacao')">
+                    <i class="fas fa-gift"></i>
+                    <h4>Termo de Doação</h4>
+                    <p>Transferir bem sem onerosidade</p>
+                </div>
+            </div>
+
+            <!-- SEÇÃO DE GERAÇÃO -->
+            <div class="secao-gerador">
+                <div class="gerador-form">
+                    <h3 style="color: #1a1a1a; margin-bottom: 25px;">Preencha os Dados</h3>
+                    <div style="background: #f8eef1; border: 1px solid #e7c8d1; padding: 14px 16px; border-radius: 12px; margin-bottom: 20px; color: #4a0f19; font-size: 0.95rem;">
+                        <strong>Sem complicação:</strong> você pode gerar e baixar o PDF diretamente aqui, sem precisar fazer login.
+                    </div>
+                    
+                    <form id="form-gerador">
+                        <div class="form-group">
+                            <label>Tipo de Documento</label>
+                            <select id="tipo-documento" required>
+                                <option value="">Selecione um documento</option>
+                                <option value="locacao">Contrato de Locação</option>
+                                <option value="procuracao">Procuração Simples</option>
+                                <option value="declaracao">Declaração</option>
+                                <option value="acordo">Acordo de Parcelamento</option>
+                                <option value="rescisao">Rescisão de Contrato</option>
+                                <option value="doacao">Termo de Doação</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Nome Completo</label>
+                            <input type="text" id="nome-completo" placeholder="Ex: João Silva Santos" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>CPF</label>
+                            <input type="text" id="cpf" placeholder="000.000.000-00" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>E-mail</label>
+                            <input type="email" id="email" placeholder="seu.email@exemplo.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Endereço</label>
+                            <input type="text" id="endereco" placeholder="Rua/Avenida, número, complemento">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Cidade/UF</label>
+                            <input type="text" id="cidade" placeholder="São Paulo, SP">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Descrição Adicional</label>
+                            <textarea id="descricao" rows="4" placeholder="Informações específicas do documento..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-gerar">
+                            <i class="fas fa-download"></i> Gerar Documento
+                        </button>
+                    </form>
+                </div>
+
+                <div class="gerador-preview">
+                    <h3 style="color: #1a1a1a; margin-bottom: 20px;">Prévia do Documento</h3>
+                    <div id="preview-container" class="documento-preview ativo">
+                        <p style="text-align: center; color: #999;">
+                            Selecione um documento e preencha os dados para visualizar a prévia aqui.
+                        </p>
+                    </div>
+                    <button id="download-pdf" class="btn-pdf oculto" type="button">
+                        <i class="fas fa-file-pdf"></i> Baixar PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-container">
+            <div class="rodape-coluna">
+                <h3>Ferramenta Educativa</h3>
+                <ul>
+                    <li><a href="#">Como usar o Gerador</a></li>
+                    <li><a href="#">Modelos Disponíveis</a></li>
+                    <li><a href="#">Dúvidas Frequentes</a></li>
+                </ul>
+            </div>
+            <div class="rodape-coluna">
+                <h3>Informações Legais</h3>
+                <ul>
+                    <li><a href="#">Aviso Legal</a></li>
+                    <li><a href="#">Privacidade</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                </ul>
+            </div>
+            <div class="rodape-coluna">
+                <h3>Suporte</h3>
+                <ul>
+                    <li><a href="#">Entre em Contato</a></li>
+                    <li><a href="#">Feedback</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="rodape-inferior">
+            <div class="copyright">
+                <p>Copyright © 2026 Descomplica Direito</p>
+            </div>
+            <div class="logo-rodape">
+                <img src="img/logo.png.png" alt="Logo Rodapé">
+                <p>INSTITUTO FEDERAL CATARINENSE - SOMBRIO</p>
+            </div>
+            <div class="redes-sociais">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const templates = {
+            locacao: `
+                <h4 style="text-align: center; margin-bottom: 30px; font-size: 1.3rem;">CONTRATO DE LOCAÇÃO</h4>
+                
+                <p><strong>LOCADOR:</strong> [NOME DO PROPRIETÁRIO]</p>
+                <p><strong>INQUILINO:</strong> [NOME DO INQUILINO]</p>
+                
+                <p style="margin-top: 20px;"><strong>CLÁUSULA 1ª - DO IMÓVEL:</strong></p>
+                <p>O locador aluga ao inquilino, que aceita, o imóvel localizado em [ENDEREÇO]</p>
+                
+                <p style="margin-top: 20px;"><strong>CLÁUSULA 2ª - FINALIDADE:</strong></p>
+                <p>O imóvel é alugado para residência.</p>
+                
+                <p style="margin-top: 20px;"><strong>CLÁUSULA 3ª - VALOR E PAGAMENTO:</strong></p>
+                <p>O valor da locação é de R$ [VALOR], devido mensalmente até o 10º dia de cada mês.</p>
+                
+                <p style="margin-top: 20px;"><strong>CLÁUSULA 4ª - PRAZO:</strong></p>
+                <p>O presente contrato é válido por [PERÍODO] a partir de [DATA].</p>
+                
+                <p style="margin-top: 40px; text-align: center;">
+                    _______________________________________________<br>
+                    Assinatura do Locador<br><br>
+                    _______________________________________________<br>
+                    Assinatura do Inquilino
+                </p>
+            `,
+            procuracao: `
+                <h4 style="text-align: center; margin-bottom: 30px; font-size: 1.3rem;">PROCURAÇÃO SIMPLES</h4>
+                
+                <p>Eu, <strong>[NOME COMPLETO]</strong>, portador(a) do CPF nº <strong>[CPF]</strong>, residente e domiciliado(a) em <strong>[ENDEREÇO]</strong>, por este instrumento particular, constituo e nomeio como meu procurador(a) o(a) Senhor(a) <strong>[NOME DO PROCURADOR]</strong>, portador(a) do CPF nº <strong>[CPF]</strong>.</p>
+                
+                <p style="margin-top: 20px;">Conferindo-lhe poderes para: [DESCREVER PODERES]</p>
+                
+                <p style="margin-top: 20px;">O presente mandato vigorará por [PERÍODO] a contar desta data.</p>
+                
+                <p style="margin-top: 40px;">
+                    <strong>Local e data:</strong> [CIDADE], [DATA]
+                </p>
+                
+                <p style="margin-top: 40px; text-align: center;">
+                    _______________________________________________<br>
+                    Assinatura do Constituinte
+                </p>
+            `,
+            declaracao: `
+                <h4 style="text-align: center; margin-bottom: 30px; font-size: 1.3rem;">DECLARAÇÃO</h4>
+                
+                <p>Eu, <strong>[NOME COMPLETO]</strong>, portador(a) do CPF nº <strong>[CPF]</strong>, residente em <strong>[ENDEREÇO]</strong>, declaro para os devidos fins que:</p>
+                
+                <p style="margin-top: 20px;">[DESCRIÇÃO]</p>
+                
+                <p style="margin-top: 20px;">Declaro, sob as penas da lei, que as informações acima são verdadeiras.</p>
+                
+                <p style="margin-top: 40px;">
+                    <strong>Local e data:</strong> [CIDADE], [DATA]
+                </p>
+                
+                <p style="margin-top: 40px; text-align: center;">
+                    _______________________________________________<br>
+                    Assinatura
+                </p>
+            `,
+            acordo: `
+                <h4 style="text-align: center; margin-bottom: 30px; font-size: 1.3rem;">ACORDO DE PARCELAMENTO</h4>
+                
+                <p><strong>CREDOR:</strong> [NOME DO CREDOR]</p>
+                <p><strong>DEVEDOR:</strong> [NOME DO DEVEDOR]</p>
+                
+                <p style="margin-top: 20px;"><strong>CLÁUSULA 1ª - DA DÍVIDA:</strong></p>
+                <p>O devedor reconhece dever ao credor a importância de R$ [VALOR], referente a [DESCRIÇÃO].</p>
+                
+                <p style="margin-top: 20px;"><strong>CLÁUSULA 2ª - DO PAGAMENTO:</strong></p>
+                <p>A dívida será paga em [NÚMERO] parcelas de R$ [VALOR], vencendo a primeira em [DATA].</p>
+                
+                <p style="margin-top: 40px; text-align: center;">
+                    _______________________________________________<br>
+                    Credor<br><br>
+                    _______________________________________________<br>
+                    Devedor
+                </p>
+            `,
+            rescisao: `
+                <h4 style="text-align: center; margin-bottom: 30px; font-size: 1.3rem;">RESCISÃO DE CONTRATO</h4>
+                
+                <p>As partes a seguir identificadas, acordam em rescindir o contrato de [TIPO DE CONTRATO] celebrado entre elas em [DATA].</p>
+                
+                <p style="margin-top: 20px;"><strong>CLÁUSULA 1ª - DA RESCISÃO:</strong></p>
+                <p>Fica rescindido o contrato de forma amigável e por mútuo consentimento.</p>
+                
+                <p style="margin-top: 20px;"><strong>CLÁUSULA 2ª - ACERTO DE CONTAS:</strong></p>
+                <p>As partes declaram estar quites com suas obrigações.</p>
+                
+                <p style="margin-top: 40px; text-align: center;">
+                    _______________________________________________<br>
+                    Primeira Parte<br><br>
+                    _______________________________________________<br>
+                    Segunda Parte
+                </p>
+            `,
+            doacao: `
+                <h4 style="text-align: center; margin-bottom: 30px; font-size: 1.3rem;">TERMO DE DOAÇÃO</h4>
+                
+                <p><strong>DOADOR:</strong> [NOME DO DOADOR]</p>
+                <p><strong>DONATÁRIO:</strong> [NOME DO DONATÁRIO]</p>
+                
+                <p style="margin-top: 20px;"><strong>CLÁUSULA 1ª - DO BEM DOADO:</strong></p>
+                <p>O doador, espontânea e livremente, doa ao donatário o seguinte bem: [DESCRIÇÃO]</p>
+                
+                <p style="margin-top: 20px;"><strong>CLÁUSULA 2ª - DA ACEITAÇÃO:</strong></p>
+                <p>O donatário aceita a doação nas presentes condições.</p>
+                
+                <p style="margin-top: 40px; text-align: center;">
+                    _______________________________________________<br>
+                    Doador<br><br>
+                    _______________________________________________<br>
+                    Donatário
+                </p>
+            `
+        };
+
+        function selecionarTemplate(tipo) {
+            document.getElementById('tipo-documento').value = tipo;
+            atualizarPreview(tipo);
+        }
+
+        function atualizarPreview(tipo) {
+            const preview = document.getElementById('preview-container');
+            const botaoPdf = document.getElementById('download-pdf');
+            if (templates[tipo]) {
+                preview.innerHTML = templates[tipo];
+                if (botaoPdf) botaoPdf.classList.add('oculto');
+            } else {
+                preview.innerHTML = '<p style="text-align:center;color:#999;">Selecione um modelo para ver a prévia.</p>';
+                if (botaoPdf) botaoPdf.classList.add('oculto');
+            }
+        }
+
+        const botaoPdf = document.getElementById('download-pdf');
+
+        function baixarPdfDoc() {
+            const preview = document.getElementById('preview-container');
+            if (!preview) return;
+
+            const texto = (preview.innerText || preview.textContent || '').trim();
+            if (!texto) {
+                alert('Gere um documento antes de baixar o PDF.');
+                return;
+            }
+
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                alert('Biblioteca de PDF não carregada. Atualize a página.');
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+            const margem = 40;
+            const largura = 595 - margem * 2;
+            const linhas = doc.splitTextToSize(texto, largura);
+
+            botaoPdf.disabled = true;
+            botaoPdf.textContent = 'Gerando PDF...';
+
+            try {
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(11);
+
+                let y = 50;
+                linhas.forEach((linha) => {
+                    if (y > 780) {
+                        doc.addPage();
+                        y = 50;
+                    }
+                    doc.text(linha, margem, y);
+                    y += 14;
+                });
+
+                doc.save('documento-descomplica-direito.pdf');
+            } catch (erro) {
+                console.error('Erro ao gerar PDF:', erro);
+                alert('Não foi possível gerar o PDF agora. Tente novamente.');
+            } finally {
+                botaoPdf.disabled = false;
+                botaoPdf.textContent = 'Baixar PDF';
+            }
+        }
+
+        if (botaoPdf) {
+            botaoPdf.addEventListener('click', baixarPdfDoc);
+        }
+
+        document.getElementById('form-gerador').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const nome = document.getElementById('nome-completo').value || '[NOME COMPLETO]';
+            const cpf = document.getElementById('cpf').value || '[CPF]';
+            const endereco = document.getElementById('endereco').value || '[ENDEREÇO]';
+            const tipo = document.getElementById('tipo-documento').value;
+            const descricao = document.getElementById('descricao').value || 'Informações combinadas entre as partes.';
+            const cidade = document.getElementById('cidade').value || 'Sua cidade';
+
+            if (!tipo) {
+                alert('Por favor, selecione um tipo de documento.');
+                return;
+            }
+
+            let preview = templates[tipo] || '';
+            preview = preview.replace(/\[NOME COMPLETO\]/g, nome)
+                .replace(/\[NOME DO PROPRIETÁRIO\]/g, nome)
+                .replace(/\[NOME DO INQUILINO\]/g, nome)
+                .replace(/\[NOME DO PROCURADOR\]/g, nome)
+                .replace(/\[NOME DO DOADOR\]/g, nome)
+                .replace(/\[NOME DO DONATÁRIO\]/g, 'Beneficiário')
+                .replace(/\[NOME DO CREDOR\]/g, 'Credor')
+                .replace(/\[NOME DO DEVEDOR\]/g, 'Devedor')
+                .replace(/\[CPF\]/g, cpf)
+                .replace(/\[ENDEREÇO\]/g, endereco)
+                .replace(/\[DESCRIÇÃO\]/g, descricao)
+                .replace(/\[CIDADE\]/g, cidade)
+                .replace(/\[DATA\]/g, new Date().toLocaleDateString('pt-BR'))
+                .replace(/\[PERÍODO\]/g, '30 dias')
+                .replace(/\[VALOR\]/g, 'a combinar')
+                .replace(/\[NÚMERO\]/g, 'x')
+                .replace(/\[TIPO DE CONTRATO\]/g, 'contrato a ser acordado');
+
+            document.getElementById('preview-container').innerHTML = preview;
+            if (botaoPdf) botaoPdf.classList.remove('oculto');
+            alert('Documento gerado! Use o botão "Baixar PDF" para salvar o arquivo.');
+        });
+
+        document.getElementById('tipo-documento').addEventListener('change', (e) => {
+            atualizarPreview(e.target.value);
+        });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

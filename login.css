@@ -1,0 +1,64 @@
+.auth-header {
+    position: relative;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 18px 42px rgba(0,0,0,0.08);
+    padding: 18px 24px;
+}
+
+.auth-header .esquerda-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+}
+
+.auth-header .logo-topo {
+    height: 74px;
+    width: auto;
+}
+
+.auth-header .submarca {
+    color: #555;
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.auth-header .nome-marca {
+    color: #1a1a1a;
+}
+
+.auth-header .direita-header {
+    gap: 16px;
+}
+
+.auth-header .submarca {
+    color: #d9d9d9;
+    font-size: 0.92rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.auth-page { padding: 32px 0 80px; }
+
+.auth-shell { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 0; border-radius: 28px; overflow: hidden; background: #ffffff; box-shadow: 0 24px 60px rgba(12, 18, 30, 0.18); max-width: 1200px; margin: 0 auto; }
+.auth-shell-compact { min-height: 560px; }
+
+.auth-hero-card { background: linear-gradient(145deg, #09111f 0%, #13253e 45%, #1d3753 100%); color: #ffffff; padding: 44px; display: flex; flex-direction: column; justify-content: center; }
+.auth-hero-card .eyebrow, .auth-form-card .eyebrow { text-transform: uppercase; letter-spacing: 0.24em; font-size: 0.78rem; color: #bfd6ff; margin-bottom: 12px; }
+.auth-form-card .eyebrow-dark { color: #A51C30; }
+.auth-hero-card h1, .auth-form-card h2 { font-family: 'Cormorant Garamond', Georgia, serif; line-height: 1.18; margin-bottom: 14px; }
+.auth-hero-card h1 { font-size: 2.2rem; }
+.auth-hero-card .lead { color: #e7edf5; line-height: 1.75; }
+.auth-points { list-style: none; display: grid; gap: 12px; margin-top: 24px; }
+.auth-points li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.12); }
+.auth-points i { color: #FFD76A; }
+
+.login-card { max-width: 480px; margin: 0 auto; background: white; padding: 45px; border-radius: 18px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08); }
+.login-card h1 { margin-bottom: 10px; }
+.login-card p { color: #555; margin-bottom: 30px; }
+.login-card .form-group label { display: block; margin-bottom: 8px; color: #333; }
+.login-card .form-group input { width: 100%; padding: 14px 16px; border: 1px solid #ddd; border-radius: 10px; font-size: 1rem; }
+.login-card .feedback { margin-top: 18px; color: #A51C30; font-size: 0.95rem; }
+.demo-note { margin-top: 18px; color: #666; font-size: 0.95rem; }

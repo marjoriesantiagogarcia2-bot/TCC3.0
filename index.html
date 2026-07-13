@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descomplica Direito - Democratizando o Conhecimento Jurídico</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="page-home">
+    <!-- MENU ESTILO HARVARD -->
+    <body>
+    <div id="menu-overlay" class="menu-overlay">
+      <div class="menu-header">
+        <span class="material-icons close-menu" id="btn-fechar-menu"
+          >close</span
+        >
+      </div>
+
+      <div class="menu-content">
+        <nav class="nav-principal">
+          <ul>
+            <li onmouseover="mostrarAba('inicio')">
+              <a href="index.html">Início</a>
+              <p>Retorne à página principal do portal.</p>
+            </li>
+            <li onmouseover="mostrarAba('tradutor')">
+              <a href="tradutor.html">Tradutor de Juridiquês</a>
+              <p>Transforme termos complexos em linguagem simples.</p>
+            </li>
+            <li onmouseover="mostrarAba('gerador')">
+              <a href="gerador.html">Gerador de Documentos</a>
+              <p>Crie contratos e declarações simples rapidamente.</p>
+            </li>
+            <li onmouseover="mostrarAba('processo')">
+              <a href="processojudicial.html">Linha do Tempo Jurídica</a>
+              <p>Entenda as etapas de um processo judicial.</p>
+            </li>
+            <li onmouseover="mostrarAba('custos')">
+              <a href="custos.html">Simulador de Custos</a>
+              <p>Estime taxas judiciais e honorários.</p>
+            </li>
+            <li onmouseover="mostrarAba('guia')">
+              <a href="guia.html">Guia de Direitos</a>
+              <p>Direitos específicos para cada fase da vida.</p>
+            </li>
+            <li data-tab="advogados">
+                        <div class="menu-item-icon"><i class="fas fa-user-tie"></i></div>
+                        <div class="menu-item-text">
+                            <a href="advogados.html">Advogados Parceiros</a>
+                            <p>Conheça profissionais preparados para orientar seu caso.</p>
+                             <li data-tab="login">
+                        <div class="menu-item-icon"><i class="fas fa-sign-in-alt"></i></div>
+                        <div class="menu-item-text">
+                            <a href="cadastro.html">Cadastro / Login</a>
+                            <p>Acesse sua conta e gerencie seus documentos.</p>
+                        </div>
+                    </li>
+          </ul>
+        </nav>
+
+
+            <div class="abas-laterais">
+                <div id="inicio" class="aba-conteudo ativa">
+                    <h2>Bem-vindo ao Descomplica Direito</h2>
+                    <p>Nossa missão é democratizar o acesso ao conhecimento jurídico, tornando o direito compreensível para todos. Navegue através de nossas ferramentas e descubra como simplificamos o universo jurídico complexo.</p>
+                    <ul>
+                        <li><strong>Educação Jurídica:</strong> Conteúdo acessível e prático sobre direito</li>
+                        <li><strong>Ferramentas Interativas:</strong> Tradutores, geradores e simuladores</li>
+                        <li><strong>Informação Confiável:</strong> Baseado em legislação e jurisprudência</li>
+                    </ul>
+                </div>
+                <div id="tradutor" class="aba-conteudo">
+                    <h2>Tradutor de Juridiquês</h2>
+                    <p>O Juridiquês é o uso excessivo de termos técnicos, latim e frases complexas que tornam o Direito difícil de entender para quem não é advogado.</p>
+                    <p>Nosso tradutor remove essa barreira. Explicamos o que termos como <strong>'Decisão Interlocutória'</strong> ou <strong>'Trânsito em Julgado'</strong> significam na prática.</p>
+                    <p><strong>Benefícios:</strong> Compreensão clara, economia de tempo, melhor tomada de decisão.</p>
+                </div>
+                <div id="gerador" class="aba-conteudo">
+                    <h2>Gerador de Documentos</h2>
+                    <p>Crie contratos, declarações e documentos legais com nosso assistente inteligente.</p>
+                    <p>Disponível: Contratos de Locação, Procurações, Declarações simples e muito mais.</p>
+                    <p><strong>Vantagem:</strong> Rápido, seguro e legalizado</p>
+                </div>
+                <div id="processo" class="aba-conteudo">
+                    <h2>Linha do Tempo Jurídica</h2>
+                    <p>Visualize as fases completas de um processo judicial e entenda cada etapa.</p>
+                    <p>De forma interativa e didática, explore: Fase Inicial, Instrução, Decisão e Recursos.</p>
+                    <p><strong>Objetivo:</strong> Desmistificar o processo judiciário</p>
+                </div>
+                <div id="custos" class="aba-conteudo">
+                    <h2>Simulador de Custos</h2>
+                    <p>Planeje seus gastos com um processo judicial de forma educativa.</p>
+                    <p>Simule: Taxas judiciais, Honorários de advogado, Custas processuais.</p>
+                    <p><strong>Auxílio:</strong> Transparência e planejamento financeiro</p>
+                </div>
+                <div id="guia" class="aba-conteudo">
+                    <h2>Guia de Direitos</h2>
+                    <p>Direitos personalizados para cada fase de sua vida.</p>
+                    <p>Explore direitos de: Crianças, Adolescentes, Adultos, Idosos e Pessoas com Deficiência.</p>
+                    <p><strong>Finalidade:</strong> Conhecer seus direitos em todas as etapas da vida</p>
+                </div>
+                <div id="advogados" class="aba-conteudo">
+                    <h2>Advogados Parceiros</h2>
+                    <p>Encontre especialistas em direito civil, trabalhista, penal e previdenciário.</p>
+                    <ul>
+                        <li>Atendimento humano e acessível para tirar dúvidas e orientar processos.</li>
+                        <li>Profissionais com experiência em consultoria, contratos e defesas judiciais.</li>
+                        <li>Agende uma conversa diretamente na página de advogados.</li>
+                    </ul>
+                </div>
+                <div id="login" class="aba-conteudo">
+                    <h2>Área de Login</h2>
+                    <p>Entre na sua conta para acompanhar documentos, gerar arquivos e limpar seus dados.</p>
+                    <ul>
+                        <li>Login seguro com e-mail e senha.</li>
+                        <li>Acesso rápido à lista de advogados e atendimento personalizado.</li>
+                        <li>Gestão de documentos em PDF com um clique.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="header-juridico">
+        <div class="esquerda-header">
+            <img src="img/logo.png.png" class="logo-topo" alt="Logo Descomplica Direito">
+            <span class="nome-marca">Descomplica Direito</span>
+        </div>
+        <div class="direita-header">
+            <div id="user-menu" style="display: none; gap: 15px; align-items: center;">
+                <span id="user-email" style="font-size: 0.9rem;"></span>
+                <button id="logout-btn" class="btn-logout">Sair</button>
+            </div>
+            <div id="login-icon" style="display: flex; align-items: center; gap: 15px;">
+                <a class="login-pill" href="cadastro.html" title="Entrar ou Cadastrar">
+                    <span class="material-icons">person</span>
+                    <span>Entrar</span>
+                </a>
+            </div>
+            <div class="search-container"> 
+                <span class="material-icons">search</span> <span>Pesquisar</span>
+            </div>
+            <div class="menu-container" id="btn-menu">
+                <span class="menu-texto">Menu</span>
+                <div class="menu-barras"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+        <div id="aba-pesquisa" class="aba-pesquisa">
+            <span class="material-icons close-btn">close</span>
+            <div class="search-panel-inner">
+                <div class="search-input-row">
+                    <input type="text" placeholder="Pesquisar páginas, temas ou direitos" id="search-input">
+                    <button type="button" class="search-submit" id="search-submit">Ir</button>
+                </div>
+                <div id="search-results" class="search-results" aria-live="polite"></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-video">
+        <video autoplay muted loop id="video-fundo">
+            <source src="videoprincipal.mp4" type="video/mp4">
+        </video>
+        <div class="overlay">
+            <img src="img/logo.png.png" class="logo-central" alt="Logo Central">
+        </div>
+    </section>
+
+    <main class="conteudo-principal">
+        <section class="login-cta">
+            <div class="login-cta-content">
+                <div>
+                    <p class="eyebrow">Acesso rápido</p>
+                    <h2>Entre ou cadastre-se em poucos segundos</h2>
+                    <p>O acesso é simples e permite guardar seu perfil, gerar documentos com mais praticidade e encontrar advogados parceiros com mais facilidade.</p>
+                </div>
+                <a href="cadastro.html" class="btn-cta">Acessar conta</a>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE DESTAQUE DAS FERRAMENTAS -->
+        <section class="secao-ferramentas">
+            <div class="ferramentas-container">
+                <h2 class="titulo-secao">Nossas Principais Ferramentas</h2>
+                <p class="subtitulo-secao">Explore recursos interativos para descomplicar o direito</p>
+                
+                <div class="ferramentas-grid">
+                    <div class="ferramenta-card" onclick="window.location.href='tradutor.html'" style="cursor:pointer;">
+                        <div class="ferramenta-icon"><i class="fas fa-language"></i></div>
+                        <h3>Tradutor de Juridiquês</h3>
+                        <p>Entenda termos jurídicos complexos em linguagem simples e acessível.</p>
+                        <div class="ferramenta-btn">Explorar →</div>
+                    </div>
+
+                    <div class="ferramenta-card" onclick="window.location.href='gerador.html'" style="cursor:pointer;">
+                        <div class="ferramenta-icon"><i class="fas fa-file-contract"></i></div>
+                        <h3>Gerador de Documentos</h3>
+                        <p>Crie documentos legais de forma rápida, segura e descomplicada.</p>
+                        <div class="ferramenta-btn">Gerar →</div>
+                    </div>
+
+                    <div class="ferramenta-card" onclick="window.location.href='processojudicial.html'" style="cursor:pointer;">
+                        <div class="ferramenta-icon"><i class="fas fa-stream"></i></div>
+                        <h3>Linha do Tempo Jurídica</h3>
+                        <p>Acompanhe passo a passo as fases de um processo judicial.</p>
+                        <div class="ferramenta-btn">Visualizar →</div>
+                    </div>
+
+                    <div class="ferramenta-card" onclick="window.location.href='custos.html'" style="cursor:pointer;">
+                        <div class="ferramenta-icon"><i class="fas fa-calculator"></i></div>
+                        <h3>Simulador de Custos</h3>
+                        <p>Estime os gastos com um processo judicial de forma educativa.</p>
+                        <div class="ferramenta-btn">Simular →</div>
+                    </div>
+
+                    <div class="ferramenta-card" onclick="window.location.href='guia.html'" style="cursor:pointer;">
+                        <div class="ferramenta-icon"><i class="fas fa-book"></i></div>
+                        <h3>Guia de Direitos</h3>
+                        <p>Descubra seus direitos em cada fase da vida.</p>
+                        <div class="ferramenta-btn">Conhecer →</div>
+                    </div>
+
+                   <div class="ferramenta-card" onclick="window.location.href='advogados.html'" style="cursor:pointer;">
+                        <div class="ferramenta-icon"><i class="fas fa-book"></i></div>
+                        <h3>Advogados parceiros</h3>
+                        <p>Descubra profissionais qualificados para auxiliar em sua causa.</p>
+                        <div class="ferramenta-btn">Conhecer →</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE DEPOIMENTOS -->
+        <section class="testimonials-section">
+            <div class="testimonials-shell">
+                <header class="testimonials-header">
+                    <p class="eyebrow">Depoimentos</p>
+                    <h2>O que nossos usuários dizem</h2>
+                    <p>Depoimentos fictícios sobre o Descomplica Direito.</p>
+                </header>
+                <div class="testimonials-track-wrapper" aria-label="Carrossel de depoimentos">
+                    <div class="testimonials-track">
+                        <article class="testimonial-card">
+                            <p class="testimonial-text">“O Descomplica Direito tornou tudo mais claro e me ajudou a entender realmente meus direitos em uma situação difícil.”</p>
+                            <div class="testimonial-author">
+                                <strong>Marina Torres</strong>
+                                <span>Advogada autônoma</span>
+                            </div>
+                        </article>
+                        <article class="testimonial-card">
+                            <p class="testimonial-text">“A plataforma é intuitiva e segura. Achei o simulador de custos muito útil para planejar meu processo.”</p>
+                            <div class="testimonial-author">
+                                <strong>Lucas Almeida</strong>
+                                <span>Consultor financeiro</span>
+                            </div>
+                        </article>
+                        <article class="testimonial-card">
+                            <p class="testimonial-text">“Finalmente um site jurídico que fala a nossa língua. Os conteúdos são diretos e muito profissionais.”</p>
+                            <div class="testimonial-author">
+                                <strong>Beatriz Silva</strong>
+                                <span>Empreendedora</span>
+                            </div>
+                        </article>
+                        <article class="testimonial-card">
+                            <p class="testimonial-text">“O tradutor de juridiquês salvou meu dia. Agora consigo entender documentos sem ficar perdida.”</p>
+                            <div class="testimonial-author">
+                                <strong>Rafael Costa</strong>
+                                <span>Estudante de direito</span>
+                            </div>
+                        </article>
+                        <article class="testimonial-card">
+                            <p class="testimonial-text">“A experiência é suave e contínua. O design é elegante e a navegação é muito agradável.”</p>
+                            <div class="testimonial-author">
+                                <strong>Fernanda Melo</strong>
+                                <span>Empresária</span>
+                            </div>
+                        </article>
+                        <article class="testimonial-card">
+                            <p class="testimonial-text">“O Descomplica Direito tornou tudo mais claro e me ajudou a entender realmente meus direitos em uma situação difícil.”</p>
+                            <div class="testimonial-author">
+                                <strong>Marina Torres</strong>
+                                <span>Advogada autônoma</span>
+                            </div>
+                        </article>
+                        <article class="testimonial-card">
+                            <p class="testimonial-text">“A plataforma é intuitiva e segura. Achei o simulador de custos muito útil para planejar meu processo.”</p>
+                            <div class="testimonial-author">
+                                <strong>Lucas Almeida</strong>
+                                <span>Consultor financeiro</span>
+                            </div>
+                        </article>
+                        <article class="testimonial-card">
+                            <p class="testimonial-text">“Finalmente um site jurídico que fala a nossa língua. Os conteúdos são diretos e muito profissionais.”</p>
+                            <div class="testimonial-author">
+                                <strong>Beatriz Silva</strong>
+                                <span>Empreendedora</span>
+                            </div>
+                        </article>
+                        <article class="testimonial-card">
+                            <p class="testimonial-text">“O tradutor de juridiquês salvou meu dia. Agora consigo entender documentos sem ficar perdida.”</p>
+                            <div class="testimonial-author">
+                                <strong>Rafael Costa</strong>
+                                <span>Estudante de direito</span>
+                            </div>
+                        </article>
+                        <article class="testimonial-card">
+                            <p class="testimonial-text">“A experiência é suave e contínua. O design é elegante e a navegação é muito agradável.”</p>
+                            <div class="testimonial-author">
+                                <strong>Fernanda Melo</strong>
+                                <span>Empresária</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE NOTÍCIAS E DESTAQUES -->
+        <div class="container-noticias">
+            <h2 class="titulo-secao">Justiça em Destaque</h2>
+            <p class="subtitulo-secao">Acompanhe as notícias mais relevantes sobre o panorama jurídico</p>
+            
+            <section id="news-feed" class="grid-noticias"></section>
+        </div>
+
+        <!-- SEÇÃO DE INFORMAÇÕES EDUCATIVAS -->
+        <section class="secao-educativa">
+            <div class="educativa-container">
+                <h2 class="titulo-secao">Por Que Conhecer Seus Direitos?</h2>
+                <div class="educativa-grid">
+                    <div class="educativa-card">
+                        <div class="educativa-number">1</div>
+                        <h3>Autonomia</h3>
+                        <p>Entender o que você pode fazer e não fazer no ponto de vista legal.</p>
+                    </div>
+                    <div class="educativa-card">
+                        <div class="educativa-number">2</div>
+                        <h3>Proteção</h3>
+                        <p>Saber seus direitos te protege de possíveis abusos e injustiças.</p>
+                    </div>
+                    <div class="educativa-card">
+                        <div class="educativa-number">3</div>
+                        <h3>Economia</h3>
+                        <p>Evite custos desnecessários resolvendo questões sem precisar de litígio.</p>
+                    </div>
+                    <div class="educativa-card">
+                        <div class="educativa-number">4</div>
+                        <h3>Empoderamento</h3>
+                        <p>Tenha mais confiança para tomar decisões importantes em sua vida.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE CITAÇÃO -->
+        <section class="secao-citacao">
+            <div class="citacao-container">
+                <div class="citacao-texto">
+                    <span class="aspas">"</span>
+                    <h2>O direito é como se fosse um grande amigo... em qualquer circunstância ele estará contigo para te defender.</h2>
+                    <div class="autor">
+                        <p><strong>Patrícia Vanzolini</strong><br>Primeira mulher a presidir a OAB-SP.</p>
+                    </div>
+                    <a href="https://g1.globo.com/sp/sao-paulo/noticia/2021/11/26/quem-e-patricia-vanzolini-primeira-mulher-eleita-presidente-da-oab.ghtml" target="_blank" class="link-saiba-mais">
+                        <span class="circulo-seta">→</span> Saiba mais sobre Patrícia Vanzolini
+                    </a>
+                </div>
+                <div class="citacao-imagem">
+                    <img src="img/direitos.jpeg" alt="Ilustração sobre Direitos">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-container">
+            <div class="rodape-coluna">
+                <h3>Guia do Cidadão</h3>
+                <ul>
+                    <li><a href="#">Consulta de Processos</a></li>
+                    <li><a href="#">Defensoria Pública</a></li>
+                    <li><a href="#">Glossário Jurídico</a></li>
+                </ul>
+            </div>
+            <div class="rodape-coluna">
+                <h3>Sobre o Projeto</h3>
+                <ul>
+                    <li><a href="#">Equipe de Desenvolvimento</a></li>
+                    <li><a href="#">Objetivo do Portal</a></li>
+                </ul>
+            </div>
+            <div class="rodape-coluna">
+                <h3>Links Úteis</h3>
+                <ul>
+                    <li><a href="https://www.cnj.jus.br/" target="_blank">Portal do CNJ</a></li>
+                    <li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank">Constituição Federal</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="rodape-inferior">
+            <div class="copyright">
+                <p>Copyright © 2026 Descomplica Direito</p>
+            </div>
+            <div class="logo-rodape">
+                <img src="img/logo.png.png" alt="Logo Rodapé">
+                <p>INSTITUTO FEDERAL CATARINENSE - SOMBRIO</p>
+            </div>
+            <div class="redes-sociais">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="db.js"></script>
+    <script src="auth.js"></script>
+    <script src="main.js"></script>
+    <script src="cookie-banner.js"></script>
+    <script>
+        // Atualiza menu de usuário no header
+        function updateUserMenu() {
+            const userMenu = document.getElementById('user-menu');
+            const loginIcon = document.getElementById('login-icon');
+            const userEmail = document.getElementById('user-email');
+            const logoutBtn = document.getElementById('logout-btn');
+            
+            const user = authManager.getCurrentUser();
+            
+            if (user) {
+                userEmail.textContent = `👤 ${user.email}`;
+                userMenu.style.display = 'flex';
+                loginIcon.style.display = 'none';
+                
+                logoutBtn.addEventListener('click', () => {
+                    authManager.logout();
+                    alert('✓ Logout realizado com sucesso!');
+                    location.reload();
+                });
+            } else {
+                userMenu.style.display = 'none';
+                loginIcon.style.display = 'flex';
+            }
+        }
+        
+        // Executa ao carregar a página
+        document.addEventListener('DOMContentLoaded', updateUserMenu);
+    </script>
+</body>
+</html>

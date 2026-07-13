@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login e Cadastro - Descomplica Direito</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cadastro.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body class="page-cadastro">
+    <!-- MENU ESTILO HARVARD -->
+    <div id="menu-overlay" class="menu-overlay">
+        <div class="menu-header">
+            <span class="material-icons close-menu" id="btn-fechar-menu">close</span>
+        </div>
+        
+        <div class="menu-content">
+            <nav class="nav-principal">
+                <ul>
+                    <li data-tab="inicio">
+                        <div class="menu-item-icon"><i class="fas fa-home"></i></div>
+                        <div class="menu-item-text">
+                            <a href="index.html">Início</a>
+                            <p>Retorne à página principal do portal.</p>
+                        </div>
+                    </li>
+                    <li data-tab="tradutor">
+                        <div class="menu-item-icon"><i class="fas fa-language"></i></div>
+                        <div class="menu-item-text">
+                            <a href="tradutor.html">Tradutor de Juridiquês</a>
+                            <p>Transforme termos complexos em linguagem simples.</p>
+                        </div>
+                    </li>
+                    <li data-tab="gerador">
+                        <div class="menu-item-icon"><i class="fas fa-file-contract"></i></div>
+                        <div class="menu-item-text">
+                            <a href="gerador.html">Gerador de Documentos</a>
+                            <p>Crie contratos e declarações simples rapidamente.</p>
+                        </div>
+                    </li>
+                    <li data-tab="processo">
+                        <div class="menu-item-icon"><i class="fas fa-stream"></i></div>
+                        <div class="menu-item-text">
+                            <a href="processojudicial.html">Linha do Tempo Jurídica</a>
+                            <p>Entenda as etapas de um processo judicial.</p>
+                        </div>
+                    </li>
+                    <li data-tab="custos">
+                        <div class="menu-item-icon"><i class="fas fa-calculator"></i></div>
+                        <div class="menu-item-text">
+                            <a href="custos.html">Simulador de Custos</a>
+                            <p>Estime taxas judiciais e honorários.</p>
+                        </div>
+                    </li>
+                    <li data-tab="guia">
+                        <div class="menu-item-icon"><i class="fas fa-book"></i></div>
+                        <div class="menu-item-text">
+                            <a href="guia.html">Guia de Direitos</a>
+                            <p>Direitos específicos para cada fase da vida.</p>
+                        </div>
+                    </li>
+                    <li data-tab="advogados">
+                        <div class="menu-item-icon"><i class="fas fa-user-tie"></i></div>
+                        <div class="menu-item-text">
+                            <a href="advogados.html">Advogados Parceiros</a>
+                            <p>Conheça profissionais preparados para orientar seu caso.</p>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="abas-laterais">
+                <div id="inicio" class="aba-conteudo ativa">
+                    <h2>Bem-vindo ao Descomplica Direito</h2>
+                    <p>Nossa missão é democratizar o acesso ao conhecimento jurídico, tornando o direito compreensível para todos.</p>
+                </div>
+                <div id="tradutor" class="aba-conteudo">
+                    <h2>Tradutor de Juridiquês</h2>
+                    <p>Explicamos o que termos complexos significam na prática.</p>
+                </div>
+                <div id="gerador" class="aba-conteudo">
+                    <h2>Gerador de Documentos</h2>
+                    <p>Crie contratos, declarações e documentos legais de forma rápida.</p>
+                </div>
+                <div id="processo" class="aba-conteudo">
+                    <h2>Linha do Tempo Jurídica</h2>
+                    <p>Visualize as fases completas de um processo judicial.</p>
+                </div>
+                <div id="custos" class="aba-conteudo">
+                    <h2>Simulador de Custos</h2>
+                    <p>Estime seus gastos com um processo judicial de forma educativa.</p>
+                </div>
+                <div id="guia" class="aba-conteudo">
+                    <h2>Guia de Direitos</h2>
+                    <p>Direitos personalizados para cada fase de sua vida.</p>
+                </div>
+                <div id="advogados" class="aba-conteudo">
+                    <h2>Advogados Parceiros</h2>
+                    <p>Encontre especialistas em direito civil, trabalhista, penal e previdenciário.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="header-juridico auth-header">
+        <div class="esquerda-header">
+            <img src="img/logo.png.png" class="logo-topo" alt="Logo Descomplica Direito">
+            <div>
+                <span class="nome-marca">Descomplica Direito</span>
+                <span class="submarca">Portal jurídico institucional</span>
+            </div>
+        </div>
+        <div class="direita-header">
+            <div class="search-container"> 
+                <span class="material-icons">search</span> <span>Pesquisar</span>
+            </div>
+            <div class="menu-container" id="btn-menu">
+                <span class="menu-texto">MENU</span>
+                <div class="menu-barras"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+        <div id="aba-pesquisa" class="aba-pesquisa">
+            <span class="material-icons close-btn">close</span>
+            <div class="search-panel-inner">
+                <div class="search-input-row">
+                    <input type="text" placeholder="Pesquisar páginas, temas ou direitos" id="search-input">
+                    <button type="button" class="search-submit" id="search-submit">Ir</button>
+                </div>
+                <div id="search-results" class="search-results" aria-live="polite"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="conteudo-principal auth-page">
+        <section class="auth-shell">
+            <aside class="auth-hero-card">
+                <p class="eyebrow">Acesso institucional</p>
+                <h1>Entre com segurança e avance no seu processo com clareza.</h1>
+                <p class="lead">Um ambiente organizado, confiável e pensado para quem busca orientação jurídica com praticidade.</p>
+                <ul class="auth-points">
+                    <li><i class="fas fa-shield-alt"></i> Login protegido e cadastro simples.</li>
+                    <li><i class="fas fa-file-contract"></i> Geração de documentos em PDF.</li>
+                    <li><i class="fas fa-user-tie"></i> Atendimento com advogados parceiros.</li>
+                </ul>
+            </aside>
+
+            <section class="secao-login auth-form-card">
+                <p class="eyebrow eyebrow-dark">Cadastro e login</p>
+                <h2>Entre com facilidade</h2>
+                <p>Use o mesmo acesso para entrar, salvar seu perfil e continuar com documentos, advogados parceiros e suporte jurídico.</p>
+                <div class="auth-tip">
+                    <span class="material-icons">description</span>
+                    <p>Você não precisa fazer login para gerar um PDF simples no gerador de documentos.</p>
+                </div>
+                <form id="form-login-home">
+                    <div class="radio-group">
+                        <label><input type="radio" name="tipo-usuario" value="pessoa" required><span>Pessoa Normal</span></label>
+                        <label><input type="radio" name="tipo-usuario" value="advogado" required><span>Advogado</span></label>
+                    </div>
+                    <div class="form-group">
+                        <label for="email-home">E-mail institucional</label>
+                        <input type="email" id="email-home" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="senha-home">Senha</label>
+                        <input type="password" id="senha-home" placeholder="Crie uma senha" required>
+                    </div>
+                    <button type="submit" class="btn-gerar">Entrar ou Cadastrar</button>
+                    <p id="feedback-login-home" class="feedback-inline"></p>
+                </form>
+            </section>
+        </section>
+    </main>
+
+   
+    <footer class="rodape">
+        <div class="rodape-container">
+            <div class="rodape-coluna">
+                <h3>Guia do Cidadão</h3>
+                <ul>
+                    <li><a href="#">Consulta de Processos</a></li>
+                    <li><a href="#">Defensoria Pública</a></li>
+                    <li><a href="#">Glossário Jurídico</a></li>
+                </ul>
+            </div>
+            <div class="rodape-coluna">
+                <h3>Sobre o Projeto</h3>
+                <ul>
+                    <li><a href="#">Equipe de Desenvolvimento</a></li>
+                    <li><a href="#">Objetivo do Portal</a></li>
+                </ul>
+            </div>
+            <div class="rodape-coluna">
+                <h3>Links Úteis</h3>
+                <ul>
+                    <li><a href="https://www.cnj.jus.br/" target="_blank">Portal do CNJ</a></li>
+                    <li><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank">Constituição Federal</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="rodape-inferior">
+            <div class="copyright">
+                <p>Copyright © 2026 Descomplica Direito</p>
+            </div>
+            <div class="logo-rodape">
+                <p>INSTITUTO FEDERAL CATARINENSE - SOMBRIO</p>
+            </div>
+            <div class="redes-sociais">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+    
+
+    <script src="db.js"></script>
+    <script src="auth.js"></script>
+    <script src="main.js"></script>
+    <script>
+        // Redireciona se já está logado
+        authManager.redirectIfAuthenticated();
+
+        const formLogin = document.getElementById('form-login-home');
+        const feedbackLogin = document.getElementById('feedback-login-home');
+
+        if (formLogin) {
+            formLogin.addEventListener('submit', (event) => {
+                event.preventDefault();
+                
+                const tipoUsuario = document.querySelector('input[name="tipo-usuario"]:checked');
+                const email = document.getElementById('email-home').value.trim();
+                const senha = document.getElementById('senha-home').value.trim();
+
+                if (!tipoUsuario || !email || !senha) {
+                    feedbackLogin.textContent = '❌ Por favor, preencha todos os campos.';
+                    feedbackLogin.style.color = '#d32f2f';
+                    return;
+                }
+
+                // Tenta fazer registro (cadastro)
+                const result = authManager.register(email, senha, senha, tipoUsuario.value);
+
+                if (result.success) {
+                    feedbackLogin.textContent = '✓ Cadastro realizado com sucesso! Redirecionando...';
+                    feedbackLogin.style.color = '#388e3c';
+                    setTimeout(() => {
+                        window.location.href = 'advogados.html';
+                    }, 1500);
+                } else {
+                    feedbackLogin.textContent = '❌ ' + result.message;
+                    feedbackLogin.style.color = '#d32f2f';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
